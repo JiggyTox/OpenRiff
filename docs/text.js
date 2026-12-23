@@ -1,5 +1,6 @@
 // The page's words. English lives in index.html; this file holds the Hebrew and the few lines scripts write.
 const HE={
+ madeA:'נוצר עם',madeB:'על ידי Jiggy',love:'אהבה',
  title:'OpenRiff, משחק קצב לגיטרה ל-Windows',
  skip:'דילוג לתוכן',nav:'בעמוד',navThemes:'ערכות נושא',navPlay:'לנגן ריף',navSongs:'שירים',navStage:'במה',navControllers:'גיטרות',getShort:'הורדה',
  what:'משחק קצב לגיטרה ל-Windows',
