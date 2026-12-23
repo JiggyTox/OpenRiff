@@ -109,3 +109,5 @@
 
 .made{flex-basis:100%;text-align:center;font-size:13px}
 .made .heart{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;fill:#ff6fb5}
+/* In Hebrew the heart sits right against the hyphen. */
+[dir=rtl] .made [data-t=madeA]{margin-inline-end:-.2em}
