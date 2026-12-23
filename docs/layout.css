@@ -1,0 +1,98 @@
+/* Keep the capture and its selector together at every viewport size. */
+.hero {
+  grid-template-areas: "pitch capture" "pitch selector";
+  row-gap: 1rem;
+  align-content: center;
+  padding-inline: max(var(--pad), calc((100% - 90rem) / 2));
+}
+.pitch { grid-area: pitch; min-width: 0 }
+.scene { grid-area: capture; max-inline-size: 50rem; justify-self: center }
+.deck {
+  grid-area: selector;
+  position: static;
+  justify-self: center;
+  margin: 0;
+}
+.wrap { max-inline-size: 100rem; margin-inline: auto }
+.top nav { gap: clamp(0px, .6vw, 12px) }
+.top nav a { white-space: nowrap }
+.facts { flex-wrap: wrap; max-width: 100% }
+.langs button { min-height: 44px }
+.feature-grid h3, .head h2, .controller-copy h3 { text-wrap: balance }
+.controller-art img { mix-blend-mode: normal }
+
+.feature-grid article {
+  background-image: radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 68%);
+}
+.deck {
+  border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  border-radius: 1rem;
+  box-shadow: 0 .5rem 2rem color-mix(in srgb, var(--bg) 45%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .deck button { transition: background-color .2s ease, scale .16s ease }
+  .deck button:is(:focus-visible, :hover) {
+    background-color: color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+  .deck button:active { scale: .92 }
+  @supports (animation-timeline: view()) {
+    .feature-grid article, .controller-art {
+      animation: surface-arrival ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+    @keyframes surface-arrival {
+      from { opacity: .65; translate: 0 1rem }
+      to { opacity: 1; translate: 0 0 }
+    }
+  }
+}
+
+@media (max-width: 75rem) {
+  .top {
+    height: auto;
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    padding-block: .35rem 0;
+    gap: .15rem .75rem;
+  }
+  .top nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: flex;
+    width: 100%;
+    overflow-x: auto;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    padding: 0;
+    scrollbar-width: thin;
+  }
+  .top nav a { flex: none; line-height: 44px; padding-inline: .75rem }
+  section[id] { scroll-margin-top: 7rem }
+}
+@media (max-width: 860px), (max-aspect-ratio: 1/1) {
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "pitch" "capture" "selector";
+    padding-block: clamp(2rem, 5vw, 4rem);
+    row-gap: 1rem;
+  }
+  .pitch { padding: 0 0 1rem; max-width: 38rem; justify-self: center; width: 100% }
+  .scene { max-inline-size: 38rem }
+  .deck { margin: 0 }
+  .names { grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.75rem), 1fr)); gap: .625rem }
+  .head > p { line-height: 1.5 }
+}
+@media (max-width: 35rem) {
+  .top { grid-template-columns: 1fr auto }
+  .pitch .btn.big, .cta .btn.big { white-space: normal; text-align: center }
+  .score { gap: .5rem; padding: 1rem }
+  .seg button { min-height: 44px }
+}
+@media (max-height: 32rem) {
+  .top { position: relative }
+  section[id] { scroll-margin-top: 1rem }
+}
