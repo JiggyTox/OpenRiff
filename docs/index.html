@@ -48,11 +48,21 @@
 <main id="main">
 <section class="hero" id="hero">
   <div class="scene">
-    <video class="hero-trailer" id="hero-trailer" autoplay muted loop playsinline preload="metadata" poster="img/play-metal-en.webp" aria-label="OpenRiff gameplay trailer">
-      <source src="video/openriff-gameplay-trailer.mp4" type="video/mp4">
+    <video class="hero-trailer" id="hero-trailer" autoplay muted loop playsinline preload="auto" poster="img/openriff-trailer-poster.webp" aria-label="OpenRiff gameplay trailer">
+      <source src="video/openriff-gameplay-trailer-loop.mp4" type="video/mp4">
     </video>
     <div class="panel" aria-hidden="true"></div>
     <div class="rails" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="hero-hud" aria-hidden="true">
+      <span>OPENRIFF / LIVE PLAYBACK</span>
+      <span>34 SEC LOOP <b></b> 06 STYLES</span>
+    </div>
+    <div class="hero-caption" aria-hidden="true">
+      <span class="hero-caption-dot"></span>
+      <span>GAMEPLAY TRAILER</span>
+      <span class="hero-caption-rule"></span>
+      <span>MUTED BY DEFAULT</span>
+    </div>
   </div>
   <div class="pitch">
     <h1><span class="wordmark face" id="wordmark">OpenRiff</span> <span class="what" data-t="what">A guitar rhythm game for Windows</span></h1>
