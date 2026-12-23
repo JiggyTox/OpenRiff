@@ -119,4 +119,7 @@ fetch(RELEASES).then(r=>r.ok?r.json():null).then(j=>{const a=j?.assets?.find(a=>
 const asked=new URLSearchParams(location.search).get('lang'),saved=store.get('lang');
 setLang(asked=='he'||(!asked&&saved=='he')?'he':'en');hold(auto);
 if(israel&&!saved&&lang=='en')$('#suggest').hidden=false;
+
+// Mark the header link of the section being read.
+{const links=$$('.top nav a'),seen=new IntersectionObserver(es=>es.forEach(e=>{const a=links.find(a=>a.hash=='#'+e.target.id);if(a)a.setAttribute('aria-current',e.isIntersecting)}),{rootMargin:'-45% 0px -54% 0px'});links.forEach(a=>{const s=$(a.hash);if(s)seen.observe(s)})}
 }
