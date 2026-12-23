@@ -22,7 +22,7 @@ const T=[
 // In-song pictures that exist so far, by language.
 const PLAY={en:T.map(t=>t.id),he:T.map(t=>t.id)};
 const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
-let lang='en',cur=0,view='menu',auto=!calm;
+let lang='en',cur=0,view='menu',auto=false;
 
 // ---- language ----
 const english={};$$('[data-t]').forEach(e=>english[e.dataset.t]=e.textContent);$$('[data-t-label]').forEach(e=>english[e.dataset.tLabel]??=e.getAttribute('aria-label'));english.title=document.title;
@@ -70,8 +70,13 @@ function apply(i,now){
  const clip=t.video&&`video/${t.video}.mp4`;
  const trailer=$('#hero-trailer');
  if(trailer){
+  const source=$('#hero-source'),nextClip=clip||'video/play-metal.mp4';
+  if(source&&source.getAttribute('src')!==nextClip){source.setAttribute('src',nextClip);trailer.load()}
   trailer.muted=true;
+  trailer.loop=true;
   trailer.play().catch(()=>{});
+  const style=$('#hero-style');
+  if(style)style.textContent=`${t[lang].toUpperCase()} / CAPTURE`;
  }
  const has=PLAY[lang].includes(t.id);$('[data-view=play]').hidden=!has;const v=has?view:'menu';
  $$('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view==v));
