@@ -1,7 +1,7 @@
 // The page's words. English lives in index.html; this file holds the Hebrew and the few lines scripts write.
 const HE={
  title:'OpenRiff, משחק קצב לגיטרה ל-Windows',
- skip:'דילוג לתוכן',nav:'בעמוד',navThemes:'ערכות נושא',navPlay:'לנגן ריף',navSongs:'שירים',navStage:'במה',getShort:'הורדה',
+ skip:'דילוג לתוכן',nav:'בעמוד',navThemes:'ערכות נושא',navPlay:'לנגן ריף',navSongs:'שירים',navStage:'במה',navControllers:'גיטרות',getShort:'הורדה',
  what:'משחק קצב לגיטרה ל-Windows',
  lead:'לוחצים על חמישה סריגים בקצב של השירים שלכם, בגיטרת משחק או במקלדת.',
  get:'הורדה ל-Windows',free:'חינם',win:'Windows 10 ו-11',
@@ -16,6 +16,8 @@ const HE={
  libH:'תיקיית Clone Hero שלכם',libP:'בחרו את התיקייה ב-OpenRiff, והתרשימים יופיעו עם כל רמות הקושי שלהם.',
  bridgeH:'תרשימי קהילה מ-Bridge',bridgeP:'חפשו אמן או שיר מתוך המשחק, בחרו רמת קושי, הורידו ונגנו.',
  ytH:'תרשים שנוצר מ-YouTube',ytP:'OpenRiff מזהה את הגיטרה וכותב את התווים. כל מה שצריך לשם כך מגיע עם קובץ ההתקנה.',
+ controllersH:'הביאו את הגיטרה שלכם',controllersP:'OpenRiff תומך בגיטרות Xbox ו-PlayStation, גיטרות Wii, גיטרות CRKD, גיטרות Revival Mod שעברו מודינג, ובגיטרות USB, Bluetooth, XInput, HID או מקלדת אחרות שאפשר למפות במסך הבקרים.',controllersKicker:'מוכן לבקרים',controllersTitle:'משחק אחד. כל גיטרה.',controllersBody:'חברו, צמדו או השתמשו במתאם. אפשר למפות מחדש את הפריטה, הוומי, ההטיה וכל סריג בלי לצאת מהשיר.',controllerXbox:'Xbox / PlayStation',controllerWii:'Wii',controllerCrkd:'CRKD',controllerRevival:'Revival Mod',
+ featuresH:'המוזיקה שלכם, משחק אחד',featuresP:'מצאו שיר, הביאו תרשים, או תנו ל-OpenRiff ליצור תרשים מהופעת YouTube — ואז נגנו בלי לצאת מהמשחק ובלי לחפש באתרי צד שלישי.',featureSearchH:'חיפוש, הורדה, נגינה',featureSearchP:'החיפוש ב-YouTube וב-Bridge נמצא בתוך OpenRiff. בוחרים תרשים או רמת קושי, מורידים, והוא מופיע בספרייה ומוכן לנגינה.',featureChartH:'תרשים גיטרה חכם יותר',featureChartP:'שירי YouTube מנותחים כדי למצוא גיטרה, תזמון, אקורדים, HOPOs והחזקות, בזמן שהמיקס המלא ממשיך להתנגן.',featureLibraryH:'ספרייה אחת, כל המקורות',featureLibraryP:'תיקיות Clone Hero, תרשימי קהילה ושירים שנוצרו אוטומטית נמצאים ברשימה אחת עם חיפוש, רמות קושי ומסננים.',featureUpdateH:'עדכונים בלי כאב ראש',featureUpdateP:'OpenRiff בודק גרסאות חדשות מתוך המשחק, שומר על השירים וההגדרות, ומאפשר להתקין את הבנייה החדשה בלי לבנות מחדש את הספרייה.',
  stageH:'24 צווארים, 15 צורות סריגים, 13 תצוגות ניקוד',
  stageP:'השאירו את הסט שמגיע עם ערכת הנושא, או הרכיבו אחד משלכם. הרקעים זזים עם המוזיקה.',
  getH:'קובץ ההתקנה ל-Windows',

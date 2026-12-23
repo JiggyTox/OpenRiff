@@ -21,6 +21,10 @@ const T=[
 ];
 // In-song pictures that exist so far, by language.
 const PLAY={en:T.map(t=>t.id),he:T.map(t=>t.id)};
+// Every theme gets a real capture.  We have six authored gameplay clips, so
+// the remaining themes use the next capture in the visual rotation rather
+// than silently falling back to one fixed video.
+const CAPTURES=['play-metal','play-y2k','play-punk','play-synthwave','play-pop','play-disco'];
 const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
 let lang='en',cur=0,view='menu',auto=false;
 
@@ -67,16 +71,25 @@ function apply(i,now){
  s.setProperty('--face',`"t-${t.id}"`);s.setProperty('--fs',lang=='he'?Math.min(1,t.fs+.06):t.fs);s.setProperty('--mark',t.mark);s.setProperty('--r',Math.min(14,t.r)+'px');s.setProperty('--rr',t.r+'px');
  $$('.wordmark').forEach(w=>w.style.setProperty('--fs',t.fs));
  $('meta[name=theme-color]').content=t.bg;$('#deck-name').textContent=t[lang];Riff.tint(t.accent);
- const clip=t.video&&`video/${t.video}.mp4`;
+ const capture=CAPTURES[cur%CAPTURES.length];
+ const clip=`video/${capture}.mp4`;
  const trailer=$('#hero-trailer');
  if(trailer){
-  const source=$('#hero-source'),nextClip=clip||'video/play-metal.mp4';
-  if(source&&source.getAttribute('src')!==nextClip){source.setAttribute('src',nextClip);trailer.load()}
+  const source=$('#hero-source'),nextClip=clip;
+  // Keep the selected capture on the video element itself.  Updating only a
+  // nested <source> is not reliable after the first load in every browser.
+  if(trailer.dataset.captureSrc!==nextClip){
+   trailer.pause();
+   trailer.dataset.captureSrc=nextClip;
+   trailer.src=nextClip;
+   if(source)source.src=nextClip;
+   trailer.poster=`img/${capture}-${lang}.webp`;
+   trailer.load();
+  }
   trailer.muted=true;
   trailer.loop=true;
-  trailer.play().catch(()=>{});
-  const style=$('#hero-style');
-  if(style)style.textContent=`${t[lang].toUpperCase()} / CAPTURE`;
+  const playCapture=()=>trailer.play().catch(()=>{});
+  if(trailer.readyState>=2)playCapture();else trailer.addEventListener('loadeddata',playCapture,{once:true});
  }
  const has=PLAY[lang].includes(t.id);$('[data-view=play]').hidden=!has;const v=has?view:'menu';
  $$('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view==v));
@@ -90,7 +103,6 @@ function hold(v=false){auto=v;$('#pause').classList.toggle('off',!v)}
 const step=d=>{let i=cur;do i=(i+d+T.length)%T.length;while(!PLAY[lang].includes(T[i].id));apply(i)};
 $('#prev').onclick=()=>{hold();step(-1)};$('#next').onclick=()=>{hold();step(1)};$('#pause').onclick=()=>{hold(!auto);if(auto)step(1)};
 let hero=true;new IntersectionObserver(([e])=>hero=e.intersectionRatio>.55,{threshold:[0,.55,1]}).observe($('#hero'));
-setInterval(()=>{if(auto&&hero&&!document.hidden&&!$('#hero').contains(document.activeElement))step(1)},9000);
 
 // ---- playable riff ----
 const say=(id,v)=>{const e=$(id);if(e.textContent!=v){e.textContent=v;if(id!='#s-score'&&!calm){e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}}};

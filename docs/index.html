@@ -15,7 +15,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/NewRocker-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=7">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -37,6 +37,7 @@
     <a href="#play" data-t="navPlay">Play a riff</a>
     <a href="#songs" data-t="navSongs">Songs</a>
     <a href="#stage" data-t="navStage">Stage</a>
+    <a href="#controllers" data-t="navControllers">Guitars</a>
   </nav>
   <div class="langs" role="group" aria-label="Language / שפה">
     <button type="button" data-lang="en" lang="en">English</button>
@@ -51,19 +52,6 @@
     <video class="hero-trailer" id="hero-trailer" autoplay muted loop playsinline preload="auto" poster="img/play-metal-en.webp" aria-label="OpenRiff gameplay capture">
       <source id="hero-source" src="video/play-metal.mp4" type="video/mp4">
     </video>
-    <div class="panel" aria-hidden="true"></div>
-    <div class="rails" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="hero-shader" aria-hidden="true"></div>
-    <div class="hero-hud" aria-hidden="true">
-      <span><b class="hero-live-dot"></b><span id="hero-style">METAL / CAPTURE</span></span>
-      <span>RAW CAPTURE <b></b> LOOPING</span>
-    </div>
-    <div class="hero-caption" aria-hidden="true">
-      <span class="hero-caption-dot"></span>
-      <span>GAMEPLAY TRAILER</span>
-      <span class="hero-caption-rule"></span>
-      <span>MUTED BY DEFAULT</span>
-    </div>
   </div>
   <div class="pitch">
     <h1><span class="wordmark face" id="wordmark">OpenRiff</span> <span class="what" data-t="what">A guitar rhythm game for Windows</span></h1>
@@ -143,6 +131,62 @@
   </div>
 </section>
 
+<section class="controllers" id="controllers">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="face" data-t="controllersH">Bring your guitar</h2>
+      <p data-t="controllersP">OpenRiff supports Xbox / PlayStation guitars, Wii guitars, CRKD guitars, Revival Mod modded guitars, and other USB, Bluetooth, XInput, HID or keyboard guitars you can map in Controls.</p>
+    </div>
+    <div class="controller-card">
+      <div class="controller-copy">
+        <span class="controller-kicker" data-t="controllersKicker">CONTROLLER READY</span>
+        <h3 data-t="controllersTitle">One game. Every guitar setup.</h3>
+        <p data-t="controllersBody">Plug in, pair up, or use an adapter. Strum, whammy, tilt and every fret can be remapped without leaving the song.</p>
+        <div class="controller-tags" aria-label="Supported guitar families">
+          <span data-t="controllerXbox">Xbox / PlayStation</span>
+          <span data-t="controllerWii">Wii</span>
+          <span data-t="controllerCrkd">CRKD</span>
+          <span data-t="controllerRevival">Revival Mod</span>
+        </div>
+      </div>
+      <figure class="controller-art">
+        <img src="img/controller-support.png" width="1920" height="819" alt="Four illustrated guitar controllers: modern console style, Wii style, CRKD style and a translucent modded guitar" loading="lazy">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="face" data-t="featuresH">Your music, one game</h2>
+      <p data-t="featuresP">Find a song, bring in a chart, or let OpenRiff chart a YouTube performance—then play it without leaving the game or hunting through third-party sites.</p>
+    </div>
+    <div class="feature-grid">
+      <article>
+        <span class="feature-number">01</span>
+        <h3 data-t="featureSearchH">Search, download, play</h3>
+        <p data-t="featureSearchP">YouTube and Bridge search live inside OpenRiff. Choose a chart or difficulty, download it, and it appears in your library ready to play.</p>
+      </article>
+      <article>
+        <span class="feature-number">02</span>
+        <h3 data-t="featureChartH">A smarter guitar chart</h3>
+        <p data-t="featureChartP">YouTube songs are analyzed for guitar parts, timing, chords, HOPOs and sustains while the full mix keeps playing.</p>
+      </article>
+      <article>
+        <span class="feature-number">03</span>
+        <h3 data-t="featureLibraryH">One library, every source</h3>
+        <p data-t="featureLibraryP">Clone Hero folders, downloaded community charts and auto-charted songs share one searchable list with difficulties and filters.</p>
+      </article>
+      <article>
+        <span class="feature-number">04</span>
+        <h3 data-t="featureUpdateH">Updates that stay out of your way</h3>
+        <p data-t="featureUpdateP">OpenRiff checks for new releases from the game, keeps your songs and settings, and lets you install the latest build without rebuilding your library.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="stage" id="stage">
   <div class="wrap">
     <div class="head">
@@ -183,6 +227,6 @@
 </footer>
 <script src="text.js"></script>
 <script src="play.js"></script>
-<script src="site.js"></script>
+    <script src="site.js?v=7"></script>
 </body>
 </html>
