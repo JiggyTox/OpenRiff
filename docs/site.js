@@ -1,7 +1,7 @@
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const RELEASES='https://api.github.com/repos/JiggyTox/OpenRiff/releases/latest';
+const RELEASES='https://api.github.com/repos/JiggyTox/OpenRiff/releases/tags/v0.3.2';
 // Colours come from the game's own themes. fs evens out the lettering, r is the corner size, mark is the logo's shadow.
 // video: name of a clip in video/, shown over the still once it plays.
 const T=[
@@ -26,7 +26,7 @@ let lang='en',cur=0,view='menu',auto=!calm;
 
 // ---- language ----
 const english={};$$('[data-t]').forEach(e=>english[e.dataset.t]=e.textContent);$$('[data-t-label]').forEach(e=>english[e.dataset.tLabel]??=e.getAttribute('aria-label'));english.title=document.title;
-let ver='0.3',mb=0;
+let ver='0.3.2',mb=0;
 function setLang(l,keep){
  lang=l;const d=l=='he'?HE:english;root.lang=l;root.dir=l=='he'?'rtl':'ltr';document.title=d.title;
  $$('[data-t]').forEach(e=>e.textContent=d[e.dataset.t].replace(/-(?=[A-Z])/g,'-\u2060'));$$('[data-t-label]').forEach(e=>e.setAttribute('aria-label',d[e.dataset.tLabel]));
@@ -99,8 +99,8 @@ addEventListener('scroll',()=>{$('#top').classList.toggle('solid',scrollY>innerH
 if(!calm){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);lanes2(e.target)}}),{threshold:.25});$$('.shot,.viewer .screen').forEach(e=>io.observe(e))}
 function lanes2(el){el.animate([{clipPath:'polygon(0 0,0 0,-18% 100%,-18% 100%)'},{clipPath:'polygon(0 0,118% 0,100% 100%,-18% 100%)'}],{duration:900,easing:'cubic-bezier(.2,.8,.2,1)'})}
 if(!calm){const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){ro.unobserve(e.target);e.target.classList.add('in')}}),{threshold:.12});$$('.head,.ways article,.cta,.faq').forEach(e=>{e.classList.add('reveal');ro.observe(e)})}
-// The newest version number and size come from GitHub, so the page never goes stale.
-fetch(RELEASES).then(r=>r.ok?r.json():null).then(j=>{const a=j?.assets?.find(a=>a.name=='OpenRiff-Setup.exe');if(!a)return;ver=String(j.tag_name).replace(/^v/i,'');mb=Math.round(a.size/1048576);facts()}).catch(()=>{});
+// The installer stays at this version (later versions arrive inside the game). Its size comes from GitHub.
+fetch(RELEASES).then(r=>r.ok?r.json():null).then(j=>{const a=j?.assets?.find(a=>a.name=='OpenRiff-Setup.exe');if(!a)return;mb=Math.round(a.size/1048576);facts()}).catch(()=>{});
 
 const asked=new URLSearchParams(location.search).get('lang'),saved=store.get('lang');
 setLang(asked=='he'||(!asked&&saved=='he')?'he':'en');hold(auto);
