@@ -38,7 +38,7 @@ function setLang(l,keep){
  $$('[data-shot]').forEach(i=>i.src=`img/${i.dataset.shot}-${l}.webp`);
  $('#result').textContent='';facts();
  if(keep){store.set('lang',l);$('#suggest').hidden=true;try{history.replaceState(null,'',(l=='he'?'?lang=he':location.pathname)+location.hash)}catch{}}
- names();apply(cur,true);reel();
+ names();apply(cur,true,false);reel();
 }
 const facts=()=>$('#version').textContent=SAY[lang].version(ver)+(mb?', '+SAY[lang].mb(mb):'');
 $$('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang,true));
@@ -65,32 +65,24 @@ async function put(box,src,clip,now){
  if(clip&&!calm){const v=document.createElement('video');v.className='layer';v.muted=v.loop=v.playsInline=true;v.src=clip;v.addEventListener('playing',()=>{if(box.dataset.src==src&&!v.isConnected){box.append(v)}},{once:true});v.play().catch(()=>{})}
 }
 const heroPic=t=>PLAY[lang].includes(t.id)?`img/play-${t.id}-${lang}.webp`:`img/menu-${t.id}-${lang}.webp`;
-function apply(i,now){
+const heroVideo = $('#hero-trailer');
+let captureIndex = 0;
+function playCapture(index) {
+ captureIndex = index % CAPTURES.length;
+ const name = CAPTURES[captureIndex];
+ heroVideo.poster = `img/${name}-${lang}.webp`;
+ heroVideo.src = `video/${name}.mp4`;
+ heroVideo.play().catch(() => {});
+}
+heroVideo.addEventListener('ended', () => playCapture(captureIndex + 1));
+function apply(i,now,selectCapture=true){
  cur=(i+T.length)%T.length;const t=T[cur],s=root.style;root.dataset.themeId=t.id;
  for(const k of['bg','ink','dim','accent','fill','on'])s.setProperty('--'+k,t[k]);
  s.setProperty('--face',`"t-${t.id}"`);s.setProperty('--fs',lang=='he'?Math.min(1,t.fs+.06):t.fs);s.setProperty('--mark',t.mark);s.setProperty('--r',Math.min(14,t.r)+'px');s.setProperty('--rr',t.r+'px');
  $$('.wordmark').forEach(w=>w.style.setProperty('--fs',t.fs));
  $('meta[name=theme-color]').content=t.bg;$('#deck-name').textContent=t[lang];Riff.tint(t.accent);
- const capture=CAPTURES[cur%CAPTURES.length];
- const clip=`video/${capture}.mp4`;
- const trailer=$('#hero-trailer');
- if(trailer){
-  const source=$('#hero-source'),nextClip=clip;
-  // Keep the selected capture on the video element itself.  Updating only a
-  // nested <source> is not reliable after the first load in every browser.
-  if(trailer.dataset.captureSrc!==nextClip){
-   trailer.pause();
-   trailer.dataset.captureSrc=nextClip;
-   trailer.src=nextClip;
-   if(source)source.src=nextClip;
-   trailer.poster=`img/${capture}-${lang}.webp`;
-   trailer.load();
-  }
-  trailer.muted=true;
-  trailer.loop=true;
-  const playCapture=()=>trailer.play().catch(()=>{});
-  if(trailer.readyState>=2)playCapture();else trailer.addEventListener('loadeddata',playCapture,{once:true});
- }
+ const clip=t.video && `video/${t.video}.mp4`;
+ if(selectCapture) playCapture(t.video ? CAPTURES.indexOf(t.video) : captureIndex + 1);
  const has=PLAY[lang].includes(t.id);$('[data-view=play]').hidden=!has;const v=has?view:'menu';
  $$('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view==v));
  put($('#screen'),`img/${v}-${t.id}-${lang}.webp`,v=='play'&&clip,now);
@@ -98,7 +90,7 @@ function apply(i,now){
 }
 function names(){$('#names').replaceChildren(...T.map((t,i)=>{const b=document.createElement('button');b.type='button';b.role='radio';b.setAttribute('role','radio');b.textContent=t[lang];b.style.fontFamily=`"t-${t.id}",ui`;b.style.setProperty('--s',t.fs);for(const[k,v]of[['tb',t.bg],['ti',t.ink],['ta',t.accent],['tr',Math.min(18,t.r)+'px']])b.style.setProperty('--'+k,v);b.onclick=()=>{hold();apply(i)};return b}))}
 $('#names').onkeydown=e=>{const d={ArrowDown:1,ArrowUp:-1,ArrowRight:lang=='he'?-1:1,ArrowLeft:lang=='he'?1:-1}[e.key];if(!d)return;e.preventDefault();hold();apply(cur+d);$$('#names button')[cur].focus()};
-$$('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;hold();apply(cur)});
+$$('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;hold();apply(cur,false,false)});
 function hold(v=false){auto=v;$('#pause').classList.toggle('off',!v)}
 const step=d=>{let i=cur;do i=(i+d+T.length)%T.length;while(!PLAY[lang].includes(T[i].id));apply(i)};
 $('#prev').onclick=()=>{hold();step(-1)};$('#next').onclick=()=>{hold();step(1)};$('#pause').onclick=()=>{hold(!auto);if(auto)step(1)};
