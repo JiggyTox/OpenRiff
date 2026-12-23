@@ -37,7 +37,7 @@ const Riff=(()=>{
   for(let b=Math.floor((t-LEAD)/B)-1;b<t/B+6;b++){const z=(b*B-t)/SEE;if(z>-.08&&z<1.25)quad(-1,1,z,z+(b%4?.004:.008),b%4?'#ffffff24':accent)}
   for(const d of[-1,1]){quad(d,d*1.09,-.09,1.25,'#4b5160');quad(d*1.02,d*1.05,-.09,1.25,'#aab2c2');quad(d,d*1.012,-.09,1.25,accent)}
   for(let k=0;k<5;k++){const[x,y,s]=P(lane(k),0),r=80*s,d=down[k]?.9:1;disc(x,y+r*.1,r,r*.45,'#0b0d13');disc(x,y,r*d,r*.44*d,'#cfd6e4');disc(x,y,r*.9*d,r*.39*d,C[k]);disc(x,y,r*.66*d,r*.28*d,'#12151d');disc(x,y-r*.03,r*.4*d,r*.17*d,flash[k]>.1||down[k]?'#fff':C[k]);disc(x,y-r*.03,r*.31*d,r*.13*d,'#12151d');
-   if(W>860){g.fillStyle='#ffffffb0';g.font='600 16px ui,sans-serif';g.textAlign='center';g.fillText(K[k],x,y+r*.86)}
+   if(innerWidth>860){g.fillStyle='#ffffffb0';g.font='600 16px ui,sans-serif';g.textAlign='center';g.fillText(K[k],x,y+r*.86)}
    flash[k]=Math.max(0,flash[k]-.055)}
   for(let i=notes.length-1;i>=0;i--){const n=notes[i],z=(n.t-t)/SEE;if(z>1.2||z<-.12)continue;
    if(on?n.hit:t>=n.t){if(!on&&!n.demo&&t-n.t<.1){n.demo=1;burst(n.k)}continue}n.demo=0;gem(n.k,z,Math.min(1,(1.2-z)*4)*(n.miss?.3:1))}
