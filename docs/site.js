@@ -19,9 +19,9 @@ const T=[
  {id:'classical',en:'Classical',he:'קלאסי',bg:'#F3ECDD',ink:'#231B16',dim:'#66584B',accent:'#8C2332',fill:'#8C2332',on:'#FFF8EA',fs:.9,r:2,mark:'none'},
  {id:'raycast',en:'Raycast',he:'Raycast',bg:'#0A0709',ink:'#FFFFFF',dim:'#B9BBC2',accent:'#FF6363',fill:'#FFFFFF',on:'#17131A',fs:.94,r:10,mark:'none'},
  {id:'headliner',en:'Headliner',he:'Headliner',bg:'#090B12',ink:'#F6F8FF',dim:'#A9B4C8',accent:'#35C8FF',fill:'#FFC24A',on:'#1B1003',fs:1.1,r:8,mark:'.03em .04em 0 #35C8FF',video:'play-headliner'},
- {id:'arcade',en:'Arcade',he:'Arcade',soon:1,bg:'#07030F',ink:'#FFFFFF',dim:'#B7A6E0',accent:'#22E6FF',fill:'#FF4DAA',on:'#14020B',fs:.6,r:2,mark:'.05em .05em 0 #FF2E9A',video:'play-arcade'},
- {id:'handheld',en:'Handheld',he:'Handheld',soon:1,bg:'#AFC27C',ink:'#18240F',dim:'#2F3D20',accent:'#2F4A1E',fill:'#33461F',on:'#DDEBAF',fs:1.12,r:3,mark:'none',video:'play-handheld'},
- {id:'blueprint',en:'Blueprint',he:'Blueprint',soon:1,bg:'#0B3A6B',ink:'#F2F8FF',dim:'#A8C8EA',accent:'#8FE3FF',fill:'#F2F8FF',on:'#08305A',fs:.86,r:0,mark:'none',video:'play-blueprint'}
+ {id:'arcade',en:'Arcade',he:'Arcade',bg:'#07030F',ink:'#FFFFFF',dim:'#B7A6E0',accent:'#22E6FF',fill:'#FF4DAA',on:'#14020B',fs:.6,r:2,mark:'.05em .05em 0 #FF2E9A',video:'play-arcade'},
+ {id:'handheld',en:'Handheld',he:'Handheld',bg:'#AFC27C',ink:'#18240F',dim:'#2F3D20',accent:'#2F4A1E',fill:'#33461F',on:'#DDEBAF',fs:1.12,r:3,mark:'none',video:'play-handheld'},
+ {id:'blueprint',en:'Blueprint',he:'Blueprint',bg:'#0B3A6B',ink:'#F2F8FF',dim:'#A8C8EA',accent:'#8FE3FF',fill:'#F2F8FF',on:'#08305A',fs:.86,r:0,mark:'none',video:'play-blueprint'}
 ];
 // In-song pictures that exist so far, by language.
 const PLAY={en:T.map(t=>t.id),he:T.map(t=>t.id)};

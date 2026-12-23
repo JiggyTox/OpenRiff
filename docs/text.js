@@ -1,5 +1,6 @@
 // The page's words. English lives in index.html; this file holds the Hebrew and the few lines scripts write.
 const HE={
+ shot:'פתיחת צילום המסך בגודל מלא',models:'קרדיטים למודלים בתלת-ממד',
  madeA:'נוצר ב-',madeB:'על ידי Jiggy',love:'אהבה',
  title:'OpenRiff, משחק קצב לגיטרה ל-Windows',
  skip:'דילוג לתוכן',nav:'בעמוד',navThemes:'ערכות נושא',navPlay:'לנגן ריף',navSongs:'שירים',navStage:'במה',navControllers:'גיטרות',getShort:'הורדה',
@@ -8,7 +9,7 @@ const HE={
  get:'הורדה ל-Windows',free:'חינם',win:'Windows 10 ו-11',
  deck:'ערכת נושא',prev:'ערכת הנושא הקודמת',next:'ערכת הנושא הבאה',pause:'עצירת החלפת ערכות הנושא',
  themesH:'הרבה ערכות נושא לתפריטים ולבמה',
- themesP:'לכל אחת יש מסך בית, אותיות, מסלול תווים ותצוגת ניקוד משלה. בחרו אחת וגם העמוד הזה ישתנה. אלה שמסומנות ״בקרוב״ יגיעו בעדכון הבא.',
+ themesP:'לכל אחת יש מסך בית, אותיות, מסלול תווים ותצוגת ניקוד משלה. בחרו אחת וגם העמוד הזה ישתנה.',
  view:'תצוגה',viewMenu:'מסך הבית',viewPlay:'בזמן שיר',
  playH:'נגנו ריף כאן בעמוד',
  playP:'לחצו על A S D F G כשהתווים מגיעים לטבעות. בטלפון מקישים על הטבעות. יש צליל.',
