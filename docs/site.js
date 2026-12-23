@@ -17,14 +17,18 @@ const T=[
  {id:'disco',en:'Disco',he:'דיסקו',bg:'#1C0730',ink:'#FFF1D6',dim:'#D5B6DE',accent:'#FFC857',fill:'#FFE39A',on:'#34104A',fs:.96,r:26,mark:'0 .035em 0 #FF4FA3',video:'play-disco'},
  {id:'lofi',en:'Lo-fi',he:'לו-פיי',bg:'#2A2745',ink:'#FFF3E6',dim:'#C9BEDA',accent:'#FFB991',fill:'#FFD0AE',on:'#3A2340',fs:.96,r:18,mark:'none'},
  {id:'classical',en:'Classical',he:'קלאסי',bg:'#F3ECDD',ink:'#231B16',dim:'#66584B',accent:'#8C2332',fill:'#8C2332',on:'#FFF8EA',fs:.9,r:2,mark:'none'},
- {id:'raycast',en:'Raycast',he:'Raycast',bg:'#0A0709',ink:'#FFFFFF',dim:'#B9BBC2',accent:'#FF6363',fill:'#FFFFFF',on:'#17131A',fs:.94,r:10,mark:'none'}
+ {id:'raycast',en:'Raycast',he:'Raycast',bg:'#0A0709',ink:'#FFFFFF',dim:'#B9BBC2',accent:'#FF6363',fill:'#FFFFFF',on:'#17131A',fs:.94,r:10,mark:'none'},
+ {id:'headliner',en:'Headliner',he:'Headliner',bg:'#090B12',ink:'#F6F8FF',dim:'#A9B4C8',accent:'#35C8FF',fill:'#FFC24A',on:'#1B1003',fs:1.1,r:8,mark:'.03em .04em 0 #35C8FF',video:'play-headliner'},
+ {id:'arcade',en:'Arcade',he:'Arcade',soon:1,bg:'#07030F',ink:'#FFFFFF',dim:'#B7A6E0',accent:'#22E6FF',fill:'#FF4DAA',on:'#14020B',fs:.6,r:2,mark:'.05em .05em 0 #FF2E9A',video:'play-arcade'},
+ {id:'handheld',en:'Handheld',he:'Handheld',soon:1,bg:'#AFC27C',ink:'#18240F',dim:'#2F3D20',accent:'#2F4A1E',fill:'#33461F',on:'#DDEBAF',fs:1.12,r:3,mark:'none',video:'play-handheld'},
+ {id:'blueprint',en:'Blueprint',he:'Blueprint',soon:1,bg:'#0B3A6B',ink:'#F2F8FF',dim:'#A8C8EA',accent:'#8FE3FF',fill:'#F2F8FF',on:'#08305A',fs:.86,r:0,mark:'none',video:'play-blueprint'}
 ];
 // In-song pictures that exist so far, by language.
 const PLAY={en:T.map(t=>t.id),he:T.map(t=>t.id)};
 // Every theme gets a real capture.  We have six authored gameplay clips, so
 // the remaining themes use the next capture in the visual rotation rather
 // than silently falling back to one fixed video.
-const CAPTURES=['play-metal','play-y2k','play-punk','play-synthwave','play-pop','play-disco'];
+const CAPTURES=['play-metal','play-y2k','play-punk','play-synthwave','play-pop','play-disco','play-headliner','play-arcade','play-handheld','play-blueprint'];
 const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
 let lang='en',cur=0,view='menu',auto=false;
 
@@ -88,7 +92,7 @@ function apply(i,now,selectCapture=true){
  put($('#screen'),`img/${v}-${t.id}-${lang}.webp`,v=='play'&&clip,now);
  $$('#names button').forEach((b,j)=>{b.setAttribute('aria-checked',j==cur);b.tabIndex=j==cur?0:-1});
 }
-function names(){$('#names').replaceChildren(...T.map((t,i)=>{const b=document.createElement('button');b.type='button';b.role='radio';b.setAttribute('role','radio');b.textContent=t[lang];b.style.fontFamily=`"t-${t.id}",ui`;b.style.setProperty('--s',t.fs);for(const[k,v]of[['tb',t.bg],['ti',t.ink],['ta',t.accent],['tr',Math.min(18,t.r)+'px']])b.style.setProperty('--'+k,v);b.onclick=()=>{hold();apply(i)};return b}))}
+function names(){$('#names').replaceChildren(...T.map((t,i)=>{const b=document.createElement('button');b.type='button';b.role='radio';b.setAttribute('role','radio');b.textContent=t[lang];if(t.soon)b.dataset.soon=lang=='he'?'בקרוב':'Soon';b.style.fontFamily=`"t-${t.id}",ui`;b.style.setProperty('--s',t.fs);for(const[k,v]of[['tb',t.bg],['ti',t.ink],['ta',t.accent],['tr',Math.min(18,t.r)+'px']])b.style.setProperty('--'+k,v);b.onclick=()=>{hold();apply(i)};return b}))}
 $('#names').onkeydown=e=>{const d={ArrowDown:1,ArrowUp:-1,ArrowRight:lang=='he'?-1:1,ArrowLeft:lang=='he'?1:-1}[e.key];if(!d)return;e.preventDefault();hold();apply(cur+d);$$('#names button')[cur].focus()};
 $$('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;hold();apply(cur,false,false)});
 function hold(v=false){auto=v;$('#pause').classList.toggle('off',!v)}

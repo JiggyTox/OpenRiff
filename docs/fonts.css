@@ -30,3 +30,11 @@
 @font-face{font-family:"t-classical";src:url(fonts/PlayfairDisplaySC-Bold.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"t-classical";src:url(fonts/DavidLibre-Bold-he.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+590-5FF,U+20AA,U+FB1D-FB4F,U+200E-200F}
 @font-face{font-family:"monoton";src:url(fonts/Monoton-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"t-headliner";src:url(fonts/Anton-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"t-headliner";src:url(fonts/NotoSansHebrew-ExtraCondensedBlack-he.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+590-5FF,U+20AA,U+FB1D-FB4F,U+200E-200F}
+@font-face{font-family:"t-arcade";src:url(fonts/PressStart2P-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"t-arcade";src:url(fonts/Heebo-SemiBold-he.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+590-5FF,U+20AA,U+FB1D-FB4F,U+200E-200F}
+@font-face{font-family:"t-handheld";src:url(fonts/VT323-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"t-handheld";src:url(fonts/Heebo-SemiBold-he.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+590-5FF,U+20AA,U+FB1D-FB4F,U+200E-200F}
+@font-face{font-family:"t-blueprint";src:url(fonts/ArchitectsDaughter-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"t-blueprint";src:url(fonts/Heebo-SemiBold-he.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+590-5FF,U+20AA,U+FB1D-FB4F,U+200E-200F}
