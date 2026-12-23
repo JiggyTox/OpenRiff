@@ -1,4 +1,5 @@
 /* Keep the capture and its selector together at every viewport size. */
+html[dir="rtl"] { overflow-x: clip }
 .hero {
   grid-template-areas: "pitch capture" "pitch selector";
   row-gap: 1rem;
