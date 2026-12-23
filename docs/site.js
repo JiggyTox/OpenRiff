@@ -67,7 +67,12 @@ function apply(i,now){
  s.setProperty('--face',`"t-${t.id}"`);s.setProperty('--fs',lang=='he'?Math.min(1,t.fs+.06):t.fs);s.setProperty('--mark',t.mark);s.setProperty('--r',Math.min(14,t.r)+'px');s.setProperty('--rr',t.r+'px');
  $$('.wordmark').forEach(w=>w.style.setProperty('--fs',t.fs));
  $('meta[name=theme-color]').content=t.bg;$('#deck-name').textContent=t[lang];Riff.tint(t.accent);
- const clip=t.video&&`video/${t.video}.mp4`;put($('#layers'),heroPic(t),clip,now);
+ const clip=t.video&&`video/${t.video}.mp4`;
+ const trailer=$('#hero-trailer');
+ if(trailer){
+  trailer.muted=true;
+  trailer.play().catch(()=>{});
+ }
  const has=PLAY[lang].includes(t.id);$('[data-view=play]').hidden=!has;const v=has?view:'menu';
  $$('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view==v));
  put($('#screen'),`img/${v}-${t.id}-${lang}.webp`,v=='play'&&clip,now);
