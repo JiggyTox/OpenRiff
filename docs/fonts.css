@@ -38,3 +38,5 @@
 @font-face{font-family:"t-handheld";src:url(fonts/Heebo-SemiBold-he.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+590-5FF,U+20AA,U+FB1D-FB4F,U+200E-200F}
 @font-face{font-family:"t-blueprint";src:url(fonts/ArchitectsDaughter-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"t-blueprint";src:url(fonts/Heebo-SemiBold-he.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+590-5FF,U+20AA,U+FB1D-FB4F,U+200E-200F}
+@font-face{font-family:"t-hero";src:url(fonts/AlfaSlabOne-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"t-hero";src:url(fonts/SuezOne-Regular-he.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+590-5FF,U+20AA,U+FB1D-FB4F,U+200E-200F}

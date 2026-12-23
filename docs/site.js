@@ -9,26 +9,25 @@ const T=[
  {id:'y2k',en:'Y2K chrome',he:'Y2K כרום',bg:'#030A1C',ink:'#D8F2FF',dim:'#A9C1DC',accent:'#A8FF00',fill:'#58BDF2',on:'#041A33',fs:1.14,r:12,mark:'.025em .03em 0 #FF66C4',video:'play-y2k'},
  {id:'punk',en:'Punk',he:'פאנק',bg:'#F4E400',ink:'#0D0D0D',dim:'#3A3708',accent:'#B80052',fill:'#0D0D0D',on:'#F4E400',fs:.88,r:0,mark:'none',video:'play-punk'},
  {id:'synthwave',en:'Synthwave',he:"סינת'ווייב",bg:'#0D0524',ink:'#F6EEFF',dim:'#B9A6E0',accent:'#27E9F5',fill:'#FF7FE2',on:'#1D0433',fs:.8,r:4,mark:'-.018em 0 0 #27E9F5,.018em 0 0 #FF4FD8',video:'play-synthwave'},
- {id:'jazz',en:'Jazz',he:"ג'אז",bg:'#0E2A3A',ink:'#F6ECD9',dim:'#A9BDC0',accent:'#E9A23B',fill:'#E9A23B',on:'#0C2230',fs:.92,r:2,mark:'none'},
+ {id:'jazz',en:'Jazz',he:"ג'אז",bg:'#0E2A3A',ink:'#F6ECD9',dim:'#A9BDC0',accent:'#E9A23B',fill:'#E9A23B',on:'#0C2230',fs:.92,r:2,mark:'none',video:'play-jazz'},
  {id:'pop',en:'Pop',he:'פופ',bg:'#FFD3EA',ink:'#43105A',dim:'#6B3F80',accent:'#B8126A',fill:'#D8237F',on:'#FFFFFF',fs:1,r:22,mark:'0 .04em 0 #FFFFFF',video:'play-pop'},
- {id:'country',en:'Country',he:'קאנטרי',bg:'#2B1A10',ink:'#FBEFD5',dim:'#D6BE98',accent:'#E8B04A',fill:'#F3D9A2',on:'#34190B',fs:.8,r:4,mark:'none'},
- {id:'rap',en:'Rap',he:'ראפ',bg:'#100D0C',ink:'#FFE07A',dim:'#BFB39B',accent:'#F1C232',fill:'#FFE07A',on:'#1E1503',fs:1.02,r:3,mark:'.03em .03em 0 #8B3FE0'},
- {id:'rock',en:'Rock',he:'רוק',bg:'#1B0C09',ink:'#FBEBCB',dim:'#D3B795',accent:'#F5A623',fill:'#F7B53A',on:'#2A0F08',fs:.84,r:8,mark:'.03em .035em 0 #E2391F'},
+ {id:'country',en:'Country',he:'קאנטרי',bg:'#2B1A10',ink:'#FBEFD5',dim:'#D6BE98',accent:'#E8B04A',fill:'#F3D9A2',on:'#34190B',fs:.8,r:4,mark:'none',video:'play-country'},
+ {id:'rap',en:'Rap',he:'ראפ',bg:'#100D0C',ink:'#FFE07A',dim:'#BFB39B',accent:'#F1C232',fill:'#FFE07A',on:'#1E1503',fs:1.02,r:3,mark:'.03em .03em 0 #8B3FE0',video:'play-rap'},
+ {id:'rock',en:'Rock',he:'רוק',bg:'#1B0C09',ink:'#FBEBCB',dim:'#D3B795',accent:'#F5A623',fill:'#F7B53A',on:'#2A0F08',fs:.84,r:8,mark:'.03em .035em 0 #E2391F',video:'play-rock'},
  {id:'disco',en:'Disco',he:'דיסקו',bg:'#1C0730',ink:'#FFF1D6',dim:'#D5B6DE',accent:'#FFC857',fill:'#FFE39A',on:'#34104A',fs:.96,r:26,mark:'0 .035em 0 #FF4FA3',video:'play-disco'},
- {id:'lofi',en:'Lo-fi',he:'לו-פיי',bg:'#2A2745',ink:'#FFF3E6',dim:'#C9BEDA',accent:'#FFB991',fill:'#FFD0AE',on:'#3A2340',fs:.96,r:18,mark:'none'},
- {id:'classical',en:'Classical',he:'קלאסי',bg:'#F3ECDD',ink:'#231B16',dim:'#66584B',accent:'#8C2332',fill:'#8C2332',on:'#FFF8EA',fs:.9,r:2,mark:'none'},
- {id:'raycast',en:'Raycast',he:'Raycast',bg:'#0A0709',ink:'#FFFFFF',dim:'#B9BBC2',accent:'#FF6363',fill:'#FFFFFF',on:'#17131A',fs:.94,r:10,mark:'none'},
+ {id:'lofi',en:'Lo-fi',he:'לו-פיי',bg:'#2A2745',ink:'#FFF3E6',dim:'#C9BEDA',accent:'#FFB991',fill:'#FFD0AE',on:'#3A2340',fs:.96,r:18,mark:'none',video:'play-lofi'},
+ {id:'classical',en:'Classical',he:'קלאסי',bg:'#F3ECDD',ink:'#231B16',dim:'#66584B',accent:'#8C2332',fill:'#8C2332',on:'#FFF8EA',fs:.9,r:2,mark:'none',video:'play-classical'},
+ {id:'raycast',en:'Raycast',he:'Raycast',bg:'#0A0709',ink:'#FFFFFF',dim:'#B9BBC2',accent:'#FF6363',fill:'#FFFFFF',on:'#17131A',fs:.94,r:10,mark:'none',video:'play-raycast'},
  {id:'headliner',en:'Headliner',he:'Headliner',bg:'#090B12',ink:'#F6F8FF',dim:'#A9B4C8',accent:'#35C8FF',fill:'#FFC24A',on:'#1B1003',fs:1.1,r:8,mark:'.03em .04em 0 #35C8FF',video:'play-headliner'},
  {id:'arcade',en:'Arcade',he:'Arcade',bg:'#07030F',ink:'#FFFFFF',dim:'#B7A6E0',accent:'#22E6FF',fill:'#FF4DAA',on:'#14020B',fs:.6,r:2,mark:'.05em .05em 0 #FF2E9A',video:'play-arcade'},
  {id:'handheld',en:'Handheld',he:'Handheld',bg:'#AFC27C',ink:'#18240F',dim:'#2F3D20',accent:'#2F4A1E',fill:'#33461F',on:'#DDEBAF',fs:1.12,r:3,mark:'none',video:'play-handheld'},
- {id:'blueprint',en:'Blueprint',he:'Blueprint',bg:'#0B3A6B',ink:'#F2F8FF',dim:'#A8C8EA',accent:'#8FE3FF',fill:'#F2F8FF',on:'#08305A',fs:.86,r:0,mark:'none',video:'play-blueprint'}
+ {id:'blueprint',en:'Blueprint',he:'Blueprint',bg:'#0B3A6B',ink:'#F2F8FF',dim:'#A8C8EA',accent:'#8FE3FF',fill:'#F2F8FF',on:'#08305A',fs:.86,r:0,mark:'none',video:'play-blueprint'},
+ {id:'hero',en:'Hero',he:'Hero',bg:'#120B07',ink:'#FFF6E6',dim:'#CBB597',accent:'#FFA22E',fill:'#FFC24A',on:'#1D1002',fs:.82,r:6,mark:'.03em .035em 0 #E8412C',video:'play-hero'}
 ];
 // In-song pictures that exist so far, by language.
 const PLAY={en:T.map(t=>t.id),he:T.map(t=>t.id)};
-// Every theme gets a real capture.  We have six authored gameplay clips, so
-// the remaining themes use the next capture in the visual rotation rather
-// than silently falling back to one fixed video.
-const CAPTURES=['play-metal','play-y2k','play-punk','play-synthwave','play-pop','play-disco','play-headliner','play-arcade','play-handheld','play-blueprint'];
+// One authored gameplay clip per theme.
+const CAPTURES=T.map(t=>'play-'+t.id);
 const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
 let lang='en',cur=0,view='menu',auto=false;
 
@@ -68,14 +67,14 @@ async function put(box,src,clip,now){
  if(box.dataset.src!=src)return;box.append(im);now||calm?done(im):lanes(im);
  if(clip&&!calm){const v=document.createElement('video');v.className='layer';v.muted=v.loop=v.playsInline=true;v.src=clip;v.addEventListener('playing',()=>{if(box.dataset.src==src&&!v.isConnected){box.append(v)}},{once:true});v.play().catch(()=>{})}
 }
-const heroPic=t=>PLAY[lang].includes(t.id)?`img/play-${t.id}-${lang}.webp`:`img/menu-${t.id}-${lang}.webp`;
+const heroPic=t=>PLAY[lang].includes(t.id)?`img/play-${t.id}-${lang}.webp?v=4`:`img/menu-${t.id}-${lang}.webp?v=4`;
 const heroVideo = $('#hero-trailer');
 let captureIndex = 0;
 function playCapture(index) {
  captureIndex = index % CAPTURES.length;
  const name = CAPTURES[captureIndex];
- heroVideo.poster = `img/${name}-${lang}.webp`;
- heroVideo.src = `video/${name}.mp4`;
+ heroVideo.poster = `img/${name}-${lang}.webp?v=4`;
+ heroVideo.src = `video/${name}.mp4?v=4`;
  heroVideo.play().catch(() => {});
 }
 heroVideo.addEventListener('ended', () => playCapture(captureIndex + 1));
@@ -85,11 +84,11 @@ function apply(i,now,selectCapture=true){
  s.setProperty('--face',`"t-${t.id}"`);s.setProperty('--fs',lang=='he'?Math.min(1,t.fs+.06):t.fs);s.setProperty('--mark',t.mark);s.setProperty('--r',Math.min(14,t.r)+'px');s.setProperty('--rr',t.r+'px');
  $$('.wordmark').forEach(w=>w.style.setProperty('--fs',t.fs));
  $('meta[name=theme-color]').content=t.bg;$('#deck-name').textContent=t[lang];Riff.tint(t.accent);
- const clip=t.video && `video/${t.video}.mp4`;
+ const clip=t.video && `video/${t.video}.mp4?v=4`;
  if(selectCapture) playCapture(t.video ? CAPTURES.indexOf(t.video) : captureIndex + 1);
  const has=PLAY[lang].includes(t.id);$('[data-view=play]').hidden=!has;const v=has?view:'menu';
  $$('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view==v));
- put($('#screen'),`img/${v}-${t.id}-${lang}.webp`,v=='play'&&clip,now);
+ put($('#screen'),`img/${v}-${t.id}-${lang}.webp?v=4`,v=='play'&&clip,now);
  $$('#names button').forEach((b,j)=>{b.setAttribute('aria-checked',j==cur);b.tabIndex=j==cur?0:-1});
 }
 function names(){$('#names').replaceChildren(...T.map((t,i)=>{const b=document.createElement('button');b.type='button';b.role='radio';b.setAttribute('role','radio');b.textContent=t[lang];if(t.soon)b.dataset.soon=lang=='he'?'בקרוב':'Soon';b.style.fontFamily=`"t-${t.id}",ui`;b.style.setProperty('--s',t.fs);for(const[k,v]of[['tb',t.bg],['ti',t.ink],['ta',t.accent],['tr',Math.min(18,t.r)+'px']])b.style.setProperty('--'+k,v);b.onclick=()=>{hold();apply(i)};return b}))}
