@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme-id="metal">
+<head>
+<meta charset="utf-8">
+<title>OpenRiff, a guitar rhythm game for Windows</title>
+<meta name="claude:search" content="Landing page for OpenRiff, a guitar rhythm game for Windows. It shows the game's 13 themes, has a short riff visitors can play in the browser with five keys, and a download button. English and Hebrew. The whole page changes colours and lettering with the chosen theme.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Play your Clone Hero songs and community charts on five frets, with a guitar controller or your keyboard. 13 themes. Free download for Windows, in English and Hebrew.">
+<meta name="theme-color" content="#08080A">
+<meta property="og:type" content="website">
+<meta property="og:title" content="OpenRiff, a guitar rhythm game for Windows">
+<meta property="og:description" content="Five frets, your songs, 13 themes. Free download for Windows.">
+<meta property="og:image" content="https://jiggytox.github.io/OpenRiff-Downloads/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/NewRocker-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main" data-t="skip">Skip to the page</a>
+
+<aside class="suggest" id="suggest" lang="he" dir="rtl" aria-label="שפה" hidden>
+  <p>האתר זמין גם בעברית. רוצים לעבור?</p>
+  <button type="button" class="yes" id="suggest-yes">מעבר לעברית</button>
+  <button type="button" class="no" id="suggest-no" lang="en" dir="ltr">Stay in English</button>
+</aside>
+
+<header class="top" id="top">
+  <a class="brand" href="#top" aria-label="OpenRiff">
+    <svg viewBox="0 0 47 36" aria-hidden="true"><g fill="currentColor"><rect x="0" y="25" width="5" height="10" rx="2.5"/><rect x="8.4" y="15" width="5" height="20" rx="2.5"/><rect x="16.8" y="1" width="5" height="34" rx="2.5"/><rect x="25.2" y="7" width="5" height="28" rx="2.5"/><rect x="33.6" y="29" width="5" height="6" rx="2.5"/><rect x="42" y="12" width="5" height="23" rx="2.5"/></g></svg>
+    <span class="face">OpenRiff</span>
+  </a>
+  <nav aria-label="Page" data-t-label="nav">
+    <a href="#themes" data-t="navThemes">Themes</a>
+    <a href="#play" data-t="navPlay">Play a riff</a>
+    <a href="#songs" data-t="navSongs">Songs</a>
+    <a href="#stage" data-t="navStage">Stage</a>
+  </nav>
+  <div class="langs" role="group" aria-label="Language / שפה">
+    <button type="button" data-lang="en" lang="en">English</button>
+    <button type="button" data-lang="he" lang="he">עברית</button>
+  </div>
+  <a class="btn small" data-download href="https://github.com/JiggyTox/OpenRiff-Downloads/releases/latest/download/OpenRiff-Setup.exe" data-t="getShort">Download</a>
+</header>
+
+<main id="main">
+<section class="hero" id="hero">
+  <div class="scene">
+    <div class="layers" id="layers"><img class="layer" src="img/play-metal-en.webp" width="960" height="540" alt="" fetchpriority="high"></div>
+    <div class="panel" aria-hidden="true"></div>
+    <div class="rails" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="pitch">
+    <h1><span class="wordmark face" id="wordmark">OpenRiff</span> <span class="what" data-t="what">A guitar rhythm game for Windows</span></h1>
+    <p class="lead" data-t="lead">Hit five frets in time with your own songs, on a guitar controller or the keyboard.</p>
+    <a class="btn big" data-download href="https://github.com/JiggyTox/OpenRiff-Downloads/releases/latest/download/OpenRiff-Setup.exe">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5.5-5L12 15.5 17.5 10M4 20.5h16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span data-t="get">Download for Windows</span>
+    </a>
+    <p class="facts"><span data-t="free">Free</span><span id="version">Version 0.3</span><span data-t="win">Windows 10 and 11</span></p>
+  </div>
+  <div class="deck" role="group" aria-label="Theme" data-t-label="deck">
+    <button type="button" id="prev" aria-label="Previous theme" data-t-label="prev"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <span class="face" id="deck-name" aria-live="off">Metal</span>
+    <button type="button" id="next" aria-label="Next theme" data-t-label="next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button type="button" id="pause" aria-label="Pause the theme changes" data-t-label="pause"><svg viewBox="0 0 24 24"><path class="p1" d="M8 5v14M16 5v14"/><path class="p2" d="M8 5l11 7-11 7z"/></svg></button>
+  </div>
+</section>
+
+<section class="themes" id="themes">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="face" data-t="themesH">13 themes for menus and stage</h2>
+      <p data-t="themesP">Each one has its own home screen, lettering, note highway and score display. Pick one and this page changes with it.</p>
+    </div>
+    <div class="picker">
+      <div class="viewer">
+        <div class="screen" id="screen"><img class="layer" src="img/menu-metal-en.webp" width="1600" height="900" alt="" loading="lazy"></div>
+        <div class="seg" id="seg" role="group" aria-label="View" data-t-label="view">
+          <button type="button" data-view="menu" aria-pressed="true" data-t="viewMenu">Home screen</button>
+          <button type="button" data-view="play" aria-pressed="false" data-t="viewPlay">In a song</button>
+        </div>
+      </div>
+      <div class="names" id="names" role="radiogroup" aria-label="Themes" data-t-label="navThemes"></div>
+    </div>
+  </div>
+</section>
+
+<section class="play" id="play">
+  <canvas id="fret" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="head">
+      <h2 class="face" data-t="playH">Play a riff on this page</h2>
+      <p class="keys" data-t="playP">Press A S D F G as the notes reach the rings. On a phone, tap the rings. It plays sound.</p>
+      <div class="acts">
+        <button type="button" class="btn" id="start" data-t="start">Start the riff</button>
+        <button type="button" class="btn ghost" id="stop" data-t="stop" hidden>Stop</button>
+      </div>
+      <p class="result" id="result" role="status"></p>
+    </div>
+    <dl class="score" aria-hidden="true"><div><dt data-t="score">Score</dt><dd id="s-score">0</dd></div><div><dt data-t="streak">Streak</dt><dd id="s-streak">0</dd></div><div><dt data-t="mult">Multiplier</dt><dd id="s-mult">&lrm;1×&lrm;</dd></div></dl>
+  </div>
+</section>
+
+<section class="songs" id="songs">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="face" data-t="songsH">Three places to get songs</h2>
+      <p data-t="songsP">A practice riff is built in, so you can play before you add anything.</p>
+    </div>
+    <div class="ways">
+      <article>
+        <div class="shot"><img data-shot="lib" src="img/lib-en.webp" width="1400" height="788" alt="" loading="lazy"></div>
+        <h3 data-t="libH">Your Clone Hero folder</h3>
+        <p data-t="libP">Point OpenRiff at it and your charts show up with every difficulty they have.</p>
+      </article>
+      <article>
+        <div class="shot at-end"><img data-shot="song" src="img/song-en.webp" width="1400" height="788" alt="" loading="lazy"></div>
+        <h3 data-t="bridgeH">Community charts from Bridge</h3>
+        <p data-t="bridgeP">Search by artist or song inside the game, choose a difficulty, download and play.</p>
+      </article>
+      <article>
+        <div class="shot"><img data-shot="ytrows" src="img/ytrows-en.webp" width="1400" height="788" alt="" loading="lazy"></div>
+        <h3 data-t="ytH">A chart made from YouTube</h3>
+        <p data-t="ytP">OpenRiff listens for the guitar and writes the notes. Everything it needs comes with the installer.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="stage" id="stage">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="face" data-t="stageH">24 necks, 15 fret shapes, 13 score displays</h2>
+      <p data-t="stageP">Keep the set that comes with your theme, or mix your own. Backgrounds move with the music.</p>
+    </div>
+  </div>
+  <div class="reel" id="reel" aria-hidden="true">
+    <img src="img/neck-0.webp" width="720" height="450" alt="" loading="lazy"><img src="img/neck-5.webp" width="720" height="450" alt="" loading="lazy"><img src="img/neck-4.webp" width="720" height="450" alt="" loading="lazy"><img src="img/neck-3.webp" width="720" height="450" alt="" loading="lazy"><img src="img/neck-2.webp" width="720" height="450" alt="" loading="lazy"><img src="img/neck-1.webp" width="720" height="450" alt="" loading="lazy">
+  </div>
+</section>
+
+<section class="get" id="download">
+  <div class="wrap">
+    <div class="cta">
+      <h2><span class="wordmark face">OpenRiff</span> <span class="what" data-t="getH">Get the Windows installer</span></h2>
+      <a class="btn big" data-download href="https://github.com/JiggyTox/OpenRiff-Downloads/releases/latest/download/OpenRiff-Setup.exe">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5.5-5L12 15.5 17.5 10M4 20.5h16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span data-t="get">Download for Windows</span>
+      </a>
+      <p class="need" data-t="need">Needs 64-bit Windows 10 (21H1 or newer) or Windows 11, and a graphics card with DirectX 10.</p>
+    </div>
+    <div class="faq">
+      <details open><summary data-t="q1">Windows shows an "unknown publisher" warning</summary><p data-t="a1">The installer isn't code signed yet, so Windows can't show who made it. If you downloaded it from this page, choose More info, then Run anyway.</p></details>
+      <details><summary data-t="q2">Do I need a guitar controller?</summary><p data-t="a2">No. The keyboard works from the start, with the frets on A S D F G. A guitar works if Windows sees it as a joystick or a keyboard, and you can map every button.</p></details>
+      <details><summary data-t="q3">Do I need to be an administrator?</summary><p data-t="a3">No. It installs for your own Windows user.</p></details>
+      <details><summary data-t="q4">How do I get new versions?</summary><p data-t="a4">The game tells you on its home screen and updates itself. Your songs and settings stay where they are.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p data-t="legal">OpenRiff is an independent game. It isn't affiliated with Clone Hero, Bridge or YouTube.</p>
+    <p><a href="https://github.com/JiggyTox/OpenRiff-Downloads/releases" data-t="all">All versions</a> <a href="fonts/LICENSES.txt" id="lic" data-t="fonts">Font licences</a></p>
+  </div>
+</footer>
+<script src="text.js"></script>
+<script src="play.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
