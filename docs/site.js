@@ -1,26 +1,26 @@
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const RELEASES='https://api.github.com/repos/JiggyTox/OpenRiff-Downloads/releases/latest';
+const RELEASES='https://api.github.com/repos/JiggyTox/OpenRiff/releases/latest';
 // Colours come from the game's own themes. fs evens out the lettering, r is the corner size, mark is the logo's shadow.
 // video: name of a clip in video/, shown over the still once it plays.
 const T=[
- {id:'metal',en:'Metal',he:'מטאל',bg:'#08080A',ink:'#EFEAE0',dim:'#ADA8A2',accent:'#E4572E',fill:'#A81F1A',on:'#FFF6E8',fs:1.06,r:4,mark:'0 .035em 0 #8E1220'},
- {id:'y2k',en:'Y2K chrome',he:'Y2K כרום',bg:'#030A1C',ink:'#D8F2FF',dim:'#A9C1DC',accent:'#A8FF00',fill:'#58BDF2',on:'#041A33',fs:1.14,r:12,mark:'.025em .03em 0 #FF66C4'},
- {id:'punk',en:'Punk',he:'פאנק',bg:'#F4E400',ink:'#0D0D0D',dim:'#3A3708',accent:'#B80052',fill:'#0D0D0D',on:'#F4E400',fs:.88,r:0,mark:'none'},
- {id:'synthwave',en:'Synthwave',he:"סינת'ווייב",bg:'#0D0524',ink:'#F6EEFF',dim:'#B9A6E0',accent:'#27E9F5',fill:'#FF7FE2',on:'#1D0433',fs:.8,r:4,mark:'-.018em 0 0 #27E9F5,.018em 0 0 #FF4FD8'},
+ {id:'metal',en:'Metal',he:'מטאל',bg:'#08080A',ink:'#EFEAE0',dim:'#ADA8A2',accent:'#E4572E',fill:'#A81F1A',on:'#FFF6E8',fs:1.06,r:4,mark:'0 .035em 0 #8E1220',video:'play-metal'},
+ {id:'y2k',en:'Y2K chrome',he:'Y2K כרום',bg:'#030A1C',ink:'#D8F2FF',dim:'#A9C1DC',accent:'#A8FF00',fill:'#58BDF2',on:'#041A33',fs:1.14,r:12,mark:'.025em .03em 0 #FF66C4',video:'play-y2k'},
+ {id:'punk',en:'Punk',he:'פאנק',bg:'#F4E400',ink:'#0D0D0D',dim:'#3A3708',accent:'#B80052',fill:'#0D0D0D',on:'#F4E400',fs:.88,r:0,mark:'none',video:'play-punk'},
+ {id:'synthwave',en:'Synthwave',he:"סינת'ווייב",bg:'#0D0524',ink:'#F6EEFF',dim:'#B9A6E0',accent:'#27E9F5',fill:'#FF7FE2',on:'#1D0433',fs:.8,r:4,mark:'-.018em 0 0 #27E9F5,.018em 0 0 #FF4FD8',video:'play-synthwave'},
  {id:'jazz',en:'Jazz',he:"ג'אז",bg:'#0E2A3A',ink:'#F6ECD9',dim:'#A9BDC0',accent:'#E9A23B',fill:'#E9A23B',on:'#0C2230',fs:.92,r:2,mark:'none'},
- {id:'pop',en:'Pop',he:'פופ',bg:'#FFD3EA',ink:'#43105A',dim:'#6B3F80',accent:'#B8126A',fill:'#D8237F',on:'#FFFFFF',fs:1,r:22,mark:'0 .04em 0 #FFFFFF'},
+ {id:'pop',en:'Pop',he:'פופ',bg:'#FFD3EA',ink:'#43105A',dim:'#6B3F80',accent:'#B8126A',fill:'#D8237F',on:'#FFFFFF',fs:1,r:22,mark:'0 .04em 0 #FFFFFF',video:'play-pop'},
  {id:'country',en:'Country',he:'קאנטרי',bg:'#2B1A10',ink:'#FBEFD5',dim:'#D6BE98',accent:'#E8B04A',fill:'#F3D9A2',on:'#34190B',fs:.8,r:4,mark:'none'},
  {id:'rap',en:'Rap',he:'ראפ',bg:'#100D0C',ink:'#FFE07A',dim:'#BFB39B',accent:'#F1C232',fill:'#FFE07A',on:'#1E1503',fs:1.02,r:3,mark:'.03em .03em 0 #8B3FE0'},
  {id:'rock',en:'Rock',he:'רוק',bg:'#1B0C09',ink:'#FBEBCB',dim:'#D3B795',accent:'#F5A623',fill:'#F7B53A',on:'#2A0F08',fs:.84,r:8,mark:'.03em .035em 0 #E2391F'},
- {id:'disco',en:'Disco',he:'דיסקו',bg:'#1C0730',ink:'#FFF1D6',dim:'#D5B6DE',accent:'#FFC857',fill:'#FFE39A',on:'#34104A',fs:.96,r:26,mark:'0 .035em 0 #FF4FA3'},
+ {id:'disco',en:'Disco',he:'דיסקו',bg:'#1C0730',ink:'#FFF1D6',dim:'#D5B6DE',accent:'#FFC857',fill:'#FFE39A',on:'#34104A',fs:.96,r:26,mark:'0 .035em 0 #FF4FA3',video:'play-disco'},
  {id:'lofi',en:'Lo-fi',he:'לו-פיי',bg:'#2A2745',ink:'#FFF3E6',dim:'#C9BEDA',accent:'#FFB991',fill:'#FFD0AE',on:'#3A2340',fs:.96,r:18,mark:'none'},
  {id:'classical',en:'Classical',he:'קלאסי',bg:'#F3ECDD',ink:'#231B16',dim:'#66584B',accent:'#8C2332',fill:'#8C2332',on:'#FFF8EA',fs:.9,r:2,mark:'none'},
  {id:'raycast',en:'Raycast',he:'Raycast',bg:'#0A0709',ink:'#FFFFFF',dim:'#B9BBC2',accent:'#FF6363',fill:'#FFFFFF',on:'#17131A',fs:.94,r:10,mark:'none'}
 ];
 // In-song pictures that exist so far, by language.
-const PLAY={en:'metal y2k punk synthwave jazz pop country rap'.split(' '),he:T.map(t=>t.id)};
+const PLAY={en:T.map(t=>t.id),he:T.map(t=>t.id)};
 const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
 let lang='en',cur=0,view='menu',auto=!calm;
 
@@ -80,7 +80,7 @@ function hold(v=false){auto=v;$('#pause').classList.toggle('off',!v)}
 const step=d=>{let i=cur;do i=(i+d+T.length)%T.length;while(!PLAY[lang].includes(T[i].id));apply(i)};
 $('#prev').onclick=()=>{hold();step(-1)};$('#next').onclick=()=>{hold();step(1)};$('#pause').onclick=()=>{hold(!auto);if(auto)step(1)};
 let hero=true;new IntersectionObserver(([e])=>hero=e.intersectionRatio>.55,{threshold:[0,.55,1]}).observe($('#hero'));
-setInterval(()=>{if(auto&&hero&&!document.hidden&&!$('#hero').contains(document.activeElement))step(1)},6000);
+setInterval(()=>{if(auto&&hero&&!document.hidden&&!$('#hero').contains(document.activeElement))step(1)},9000);
 
 // ---- playable riff ----
 const say=(id,v)=>{const e=$(id);if(e.textContent!=v){e.textContent=v;if(id!='#s-score'&&!calm){e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}}};
