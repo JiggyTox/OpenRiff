@@ -54,3 +54,9 @@ html{background:#050507}
 }
 @media (prefers-reduced-motion:reduce){#stage3d{transition:none}}
 @media (prefers-reduced-transparency:reduce){:is(.ways article,.feature-grid article,.controller-card,.cta,.faq,.viewer){background-color:var(--bg);backdrop-filter:none}}
+
+/* Greg, 2026-12-23: a darker room, and darker boxes on top of it. */
+#stage3d.on{opacity:.66}
+.hero::before{opacity:.42}.features::before{opacity:.36}.get::after{opacity:.45}
+.ways article,.feature-grid article,.controller-card,.cta,.faq,.viewer{background-color:color-mix(in srgb,var(--bg) 90%,transparent)}
+.has-stage .play .head,.has-stage .play .score,.has-stage .deck{background:color-mix(in srgb,#050507 88%,transparent)}
