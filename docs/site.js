@@ -1,7 +1,7 @@
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const RELEASES='https://api.github.com/repos/JiggyTox/OpenRiff/releases/tags/v0.3.2';
+const RELEASES='https://api.github.com/repos/JiggyTox/OpenRiff/releases/tags/v0.7';
 // Colours come from the game's own themes. fs evens out the lettering, r is the corner size, mark is the logo's shadow.
 // video: name of a clip in video/, shown over the still once it plays.
 const T=[
@@ -33,7 +33,7 @@ let lang='en',cur=0,view='menu',auto=false;
 
 // ---- language ----
 const english={};$$('[data-t]').forEach(e=>english[e.dataset.t]=e.textContent);$$('[data-t-label]').forEach(e=>english[e.dataset.tLabel]??=e.getAttribute('aria-label'));english.title=document.title;
-let ver='0.3.2',mb=0;
+let ver='0.7',mb=0;
 function setLang(l,keep){
  lang=l;const d=l=='he'?HE:english;root.lang=l;root.dir=l=='he'?'rtl':'ltr';document.title=d.title;
  $$('[data-t]').forEach(e=>e.textContent=d[e.dataset.t].replace(/-(?=[A-Z])/g,'-\u2060'));$$('[data-t-label]').forEach(e=>e.setAttribute('aria-label',d[e.dataset.tLabel]));
