@@ -1,0 +1,14 @@
+.board{padding-block:clamp(80px,11vh,140px);border-top:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+.board .head{max-width:52rem;margin-bottom:32px}.board .head p{margin-top:14px;color:var(--dim)}
+.leader{display:flex;align-items:center;gap:clamp(16px,3vw,36px);padding:clamp(20px,3vw,36px);border:2px solid var(--accent);border-radius:24px;background:color-mix(in srgb,var(--accent) 9%,var(--bg))}
+.leader>div{flex:1}.crown{width:clamp(48px,8vw,104px);flex:none;color:var(--accent)}
+.leader h3{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0}
+.leader .who{font-size:calc(clamp(30px,4vw,56px)*var(--fs));line-height:1.15;overflow-wrap:anywhere}
+.leader .who:empty{min-height:1.15em}
+.nobody{margin-top:20px;color:var(--dim)}
+.board .table{margin-top:20px;max-height:560px;overflow:auto;border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);border-radius:18px}
+.board table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.board th,.board td{padding:11px clamp(8px,1.6vw,20px);text-align:start;border-bottom:1px solid color-mix(in srgb,var(--ink) 9%,transparent)}
+.board th{position:sticky;top:0;background:var(--bg);font-size:13px;color:var(--dim);font-weight:600}
+.board td:nth-child(2){font-weight:600;overflow-wrap:anywhere}
+@media(max-width:480px){.board th,.board td{font-size:14px;padding-inline:6px}}

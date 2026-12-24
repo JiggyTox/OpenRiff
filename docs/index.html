@@ -18,6 +18,7 @@
     <link rel="stylesheet" href="style.css?v=7">
 <link rel="stylesheet" href="layout.css?v=8">
 <link rel="stylesheet" href="polish.css?v=16">
+<link rel="stylesheet" href="board.css?v=1">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -40,6 +41,7 @@
     <a href="#songs" data-t="navSongs">Songs</a>
     <a href="#stage" data-t="navStage">Stage</a>
     <a href="#controllers" data-t="navControllers">Guitars</a>
+    <a href="#leaderboard" data-t="navBoard" id="board-link" hidden>Leaderboard</a>
   </nav>
   <div class="langs" role="group" aria-label="Language / שפה">
     <button type="button" data-lang="en" lang="en">English</button>
@@ -214,6 +216,30 @@
   </div>
 </section>
 
+<section class="board" id="leaderboard" hidden>
+  <div class="wrap">
+    <div class="head">
+      <h2 class="face" data-t="boardH">Leaderboard</h2>
+      <p data-t="boardP">Players who chose to join, ranked by experience. It updates while you watch. Join from your profile in the game.</p>
+    </div>
+    <div class="leader">
+      <svg class="crown" viewBox="0 0 48 36" aria-hidden="true"><path d="M5 30 3 7l12 10L24 3l9 14L45 7l-2 23z" fill="currentColor"/><rect x="5" y="31" width="38" height="5" rx="2" fill="currentColor"/></svg>
+      <div>
+        <h3 data-t="riffLeader">Riff Leader</h3>
+        <p class="who face" id="leader-name"></p>
+        <p class="what" id="leader-stats" hidden><span data-t="level">Level</span> <b id="leader-level"></b> · <b id="leader-xp"></b> XP · <span data-t="trophies">Trophies</span> <b id="leader-trophies"></b></p>
+      </div>
+    </div>
+    <p class="nobody" id="board-empty" data-t="boardNone" hidden>Nobody is on the board yet.</p>
+    <div class="table" id="board-table" hidden>
+      <table>
+        <thead><tr><th>#</th><th data-t="player">Player</th><th data-t="level">Level</th><th>XP</th><th data-t="trophies">Trophies</th></tr></thead>
+        <tbody id="board-rows"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
 <section class="get" id="download">
   <div class="wrap">
     <div class="cta">
@@ -240,14 +266,15 @@
   <div class="wrap">
     <p data-t="legal">OpenRiff is an independent game. It isn't affiliated with Clone Hero, Bridge or YouTube.</p>
     <p><a href="https://github.com/JiggyTox/OpenRiff/releases" data-t="all">All versions</a> <a href="fonts/LICENSES.txt" id="lic" data-t="fonts">Font licences</a> <a href="model-credits.txt" data-t="models">3D model credits</a></p>
-    <p data-t="privacy">This page counts visits and download clicks by country. It uses no cookies and does not store your IP address.</p>
+    <p data-t="privacy">This page counts visits and download clicks by country. It uses no cookies and does not store your IP address. The leaderboard shows only players who joined it from the game.</p>
     <p class="made"><span data-t="madeA">Made with</span> <svg class="heart" viewBox="0 0 24 24" role="img" aria-label="love" data-t-label="love"><path d="M12 21S3 15.6 3 9.2C3 6.3 5.2 4 8 4c1.7 0 3.2.9 4 2.3C12.8 4.900 14.300 4 16 4c2.800 0 5 2.300 5 5.200C21 15.600 12 21 12 21z"/></svg> <span data-t="madeB">by Jiggy</span></p>
   </div>
 </footer>
-<script src="text.js?v=20"></script>
+<script src="text.js?v=21"></script>
 <script src="play.js?v=9"></script>
     <script src="site.js?v=18"></script>
 <script src="stage-light.js" defer></script>
 <script src="stats.js" defer></script>
+<script src="board.js?v=1" defer></script>
 </body>
 </html>
