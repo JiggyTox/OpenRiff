@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="style.css?v=7">
 <link rel="stylesheet" href="layout.css?v=8">
 <link rel="stylesheet" href="polish.css?v=17">
-<link rel="stylesheet" href="board.css?v=1">
+<link rel="stylesheet" href="board.css?v=2">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -279,6 +279,16 @@
         <tbody id="board-rows"></tbody>
       </table>
     </div>
+    <div id="most" hidden>
+      <h3 class="face" data-t="mostH">Most played songs</h3>
+      <p data-t="mostP">Counted from players who share their songs. A song shows once two of them have played it.</p>
+      <div class="table">
+        <table>
+          <thead><tr><th>#</th><th data-t="song">Song</th><th data-t="plays">Plays</th><th data-t="playersH">Players</th></tr></thead>
+          <tbody id="most-rows"></tbody>
+        </table>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -308,15 +318,15 @@
   <div class="wrap">
     <p data-t="legal">OpenRiff is an independent game. It isn't affiliated with Clone Hero, Bridge or YouTube.</p>
     <p><a href="https://github.com/JiggyTox/OpenRiff/releases" data-t="all">All versions</a> <a href="fonts/LICENSES.txt" id="lic" data-t="fonts">Font licences</a> <a href="model-credits.txt" data-t="models">3D model credits</a></p>
-    <p data-t="privacy">This page counts visits and download clicks by country. It uses no cookies and does not store your IP address. The game’s leaderboard shows each player’s profile name, level, XP and trophies, unless they switch it off in Settings.</p>
+    <p data-t="privacy">This page counts visits and download clicks by country. It uses no cookies and does not store your IP address. The game’s leaderboard shows each player’s profile name, level, XP and trophies, unless they switch it off in Settings. If a player shares their songs, their best scores show in the game, and titles of songs they finish can show here without their name.</p>
     <p class="made"><span data-t="madeA">Made with</span> <svg class="heart" viewBox="0 0 24 24" role="img" aria-label="love" data-t-label="love"><path d="M12 21S3 15.6 3 9.2C3 6.3 5.2 4 8 4c1.7 0 3.2.9 4 2.3C12.8 4.900 14.300 4 16 4c2.800 0 5 2.300 5 5.200C21 15.600 12 21 12 21z"/></svg> <span data-t="madeB">by Jiggy</span></p>
   </div>
 </footer>
-<script src="text.js?v=22"></script>
+<script src="text.js?v=23"></script>
 <script src="play.js?v=9"></script>
     <script src="site.js?v=19"></script>
 <script src="stage-light.js" defer></script>
 <script src="stats.js" defer></script>
-<script src="board.js?v=1" defer></script>
+<script src="board.js?v=2" defer></script>
 </body>
 </html>

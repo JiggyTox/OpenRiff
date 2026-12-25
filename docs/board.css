@@ -6,6 +6,7 @@
 .leader .who{font-size:calc(clamp(30px,4vw,56px)*var(--fs));line-height:1.15;overflow-wrap:anywhere}
 .leader .who:empty{min-height:1.15em}
 .nobody{margin-top:20px;color:var(--dim)}
+#most{margin-top:clamp(40px,6vh,72px)}#most>p{margin-top:8px;color:var(--dim)}#most h3{font-size:calc(clamp(22px,2.4vw,32px)*var(--fs))}
 .board .table{margin-top:20px;max-height:560px;overflow:auto;border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);border-radius:18px}
 .board table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .board th,.board td{padding:11px clamp(8px,1.6vw,20px);text-align:start;border-bottom:1px solid color-mix(in srgb,var(--ink) 9%,transparent)}

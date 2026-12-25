@@ -27,5 +27,14 @@ async function read(){
   get('board-empty').hidden=!!leader;get('board-table').hidden=!leader;
   get('board-rows').replaceChildren(...data.top.map((p,i)=>{const tr=document.createElement('tr');tr.append(cell(i+1),cell(isolate(p.name)),cell(p.level),cell(num(p.xp)),cell(p.trophies));return tr}));
 }
-read();setInterval(read,30000);
+// The most played songs: only there once the service has some to show.
+async function songs(){
+  if(document.hidden)return;
+  let list;
+  try{const r=await fetch((local||API).replace(/board$/,'songs'),{credentials:'omit'});if(!r.ok)return;list=(await r.json()).songs}catch{return}
+  if(!Array.isArray(list))return;
+  get('most').hidden=!list.length;
+  get('most-rows').replaceChildren(...list.map((s,i)=>{const tr=document.createElement('tr');tr.append(cell(i+1),cell(isolate(s.title)),cell(num(s.plays)),cell(num(s.players)));return tr}));
+}
+read();setInterval(read,30000);songs();setInterval(songs,120000);
 document.addEventListener('visibilitychange',read);}
