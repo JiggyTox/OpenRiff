@@ -1,6 +1,6 @@
 // The page's words. English lives in index.html; this file holds the Hebrew and the few lines scripts write.
 const HE={
- boardH:'טבלת המובילים',boardP:'שחקנים שבחרו להצטרף, מדורגים לפי ניסיון. הטבלה מתעדכנת בזמן הצפייה. מצטרפים מהפרופיל שבמשחק.',navBoard:'מובילים',riffLeader:'מלך הריפים',level:'רמה',trophies:'גביעים',player:'שחקן',boardNone:'עדיין אין אף אחד בטבלה.',
+ boardH:'טבלת המובילים',boardP:'שחקנים שבחרו להצטרף, מדורגים לפי ניסיון. הטבלה מתעדכנת בזמן הצפייה. מצטרפים מהפרופיל שבמשחק.',navBoard:'מובילים',riffLeader:'מלך הריפים',level:'דרגה',trophies:'גביעים',player:'שחקן',boardNone:'עדיין אין אף אחד בטבלה.',
  shot:'פתיחת צילום המסך בגודל מלא',models:'קרדיטים למודלים בתלת-ממד',
  madeA:'נוצר ב-',madeB:'על ידי Jiggy',love:'אהבה',
  title:'OpenRiff, משחק קצב לגיטרה ל-Windows',
