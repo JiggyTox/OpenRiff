@@ -1,4 +1,4 @@
-// The public leaderboard: only players who joined it from the game. Read again every 30 seconds
+// The public leaderboard: players of the game who have not switched it off. Read again every 30 seconds
 // while the page is in view. The whole part stays hidden if the service does not answer.
 {const API='https://openriff-stats.openriff.workers.dev/board';
 const local=location.hostname==='localhost'&&new URLSearchParams(location.search).get('board');
