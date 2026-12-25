@@ -119,3 +119,13 @@
 .gallery a:hover img,.gallery a:focus-visible img{transform:scale(1.06)}
 @media (max-width:75rem){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:35rem){.gallery{grid-template-columns:1fr}}
+
+/* What's new: a picture, a title and a line, three to a row. */
+.news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:46px}
+.news-grid article{padding:12px 12px 20px;border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);border-radius:22px;background:color-mix(in srgb,var(--bg) 64%,transparent)}
+.news-grid .shot{aspect-ratio:16/9;overflow:hidden}
+.news-grid img{display:block;width:100%;height:100%;object-fit:cover}
+.news-grid h3{margin:16px 8px 8px;font-size:clamp(19px,1.6vw,26px);line-height:1.1;text-wrap:balance}
+.news-grid p{margin:0 8px;color:var(--dim);font-size:15px;line-height:1.55}
+@media(max-width:1000px){.news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.news-grid{grid-template-columns:minmax(0,1fr)}}

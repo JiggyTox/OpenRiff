@@ -18,7 +18,7 @@ const T=[
  {id:'lofi',en:'Lo-fi',he:'לו-פיי',bg:'#2A2745',ink:'#FFF3E6',dim:'#C9BEDA',accent:'#FFB991',fill:'#FFD0AE',on:'#3A2340',fs:.96,r:18,mark:'none',video:'play-lofi'},
  {id:'classical',en:'Classical',he:'קלאסי',bg:'#F3ECDD',ink:'#231B16',dim:'#66584B',accent:'#8C2332',fill:'#8C2332',on:'#FFF8EA',fs:.9,r:2,mark:'none',video:'play-classical'},
  {id:'raycast',en:'Raycast',he:'Raycast',bg:'#0A0709',ink:'#FFFFFF',dim:'#B9BBC2',accent:'#FF6363',fill:'#FFFFFF',on:'#17131A',fs:.94,r:10,mark:'none',video:'play-raycast'},
- {id:'headliner',en:'Headliner',he:'Headliner',bg:'#090B12',ink:'#F6F8FF',dim:'#A9B4C8',accent:'#35C8FF',fill:'#FFC24A',on:'#1B1003',fs:1.1,r:8,mark:'.03em .04em 0 #35C8FF',video:'play-headliner'},
+ {id:'headliner',en:'Band',he:'להקה',bg:'#090B12',ink:'#F6F8FF',dim:'#A9B4C8',accent:'#35C8FF',fill:'#FFC24A',on:'#1B1003',fs:1.1,r:8,mark:'.03em .04em 0 #35C8FF',video:'play-headliner'},
  {id:'arcade',en:'Arcade',he:'Arcade',bg:'#07030F',ink:'#FFFFFF',dim:'#B7A6E0',accent:'#22E6FF',fill:'#FF4DAA',on:'#14020B',fs:.6,r:2,mark:'.05em .05em 0 #FF2E9A',video:'play-arcade'},
  {id:'handheld',en:'Handheld',he:'Handheld',bg:'#AFC27C',ink:'#18240F',dim:'#2F3D20',accent:'#2F4A1E',fill:'#33461F',on:'#DDEBAF',fs:1.12,r:3,mark:'none',video:'play-handheld'},
  {id:'blueprint',en:'Blueprint',he:'Blueprint',bg:'#0B3A6B',ink:'#F2F8FF',dim:'#A8C8EA',accent:'#8FE3FF',fill:'#F2F8FF',on:'#08305A',fs:.86,r:0,mark:'none',video:'play-blueprint'},
@@ -38,7 +38,7 @@ function setLang(l,keep){
  lang=l;const d=l=='he'?HE:english;root.lang=l;root.dir=l=='he'?'rtl':'ltr';document.title=d.title;
  $$('[data-t]').forEach(e=>e.textContent=d[e.dataset.t].replace(/-(?=[A-Z])/g,'-\u2060'));$$('[data-t-label]').forEach(e=>e.setAttribute('aria-label',d[e.dataset.tLabel]));
  $$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang==l));
- $$('[data-shot]').forEach(i=>i.src=`img/${i.dataset.shot}-${l}.webp`);
+ $$('[data-shot]').forEach(i=>i.src=`img/${i.dataset.shot}-${l}.webp?v=5`);
  $('#result').textContent='';facts();
  if(keep){store.set('lang',l);$('#suggest').hidden=true;try{history.replaceState(null,'',(l=='he'?'?lang=he':location.pathname)+location.hash)}catch{}}
  names();apply(cur,true,false);reel();
@@ -67,14 +67,14 @@ async function put(box,src,clip,now){
  if(box.dataset.src!=src)return;box.append(im);now||calm?done(im):lanes(im);
  if(clip&&!calm){const v=document.createElement('video');v.className='layer';v.muted=v.loop=v.playsInline=true;v.src=clip;v.addEventListener('playing',()=>{if(box.dataset.src==src&&!v.isConnected){box.append(v)}},{once:true});v.play().catch(()=>{})}
 }
-const heroPic=t=>PLAY[lang].includes(t.id)?`img/play-${t.id}-${lang}.webp?v=4`:`img/menu-${t.id}-${lang}.webp?v=4`;
+const heroPic=t=>PLAY[lang].includes(t.id)?`img/play-${t.id}-${lang}.webp?v=5`:`img/menu-${t.id}-${lang}.webp?v=5`;
 const heroVideo = $('#hero-trailer');
 let captureIndex = 0;
 function playCapture(index) {
  captureIndex = index % CAPTURES.length;
  const name = CAPTURES[captureIndex];
- heroVideo.poster = `img/${name}-${lang}.webp?v=4`;
- heroVideo.src = `video/${name}.mp4?v=4`;
+ heroVideo.poster = `img/${name}-${lang}.webp?v=5`;
+ heroVideo.src = `video/${name}.mp4?v=5`;
  heroVideo.play().catch(() => {});
 }
 heroVideo.addEventListener('ended', () => playCapture(captureIndex + 1));
@@ -84,11 +84,11 @@ function apply(i,now,selectCapture=true){
  s.setProperty('--face',`"t-${t.id}"`);s.setProperty('--fs',lang=='he'?Math.min(1,t.fs+.06):t.fs);s.setProperty('--mark',t.mark);s.setProperty('--r',Math.min(14,t.r)+'px');s.setProperty('--rr',t.r+'px');
  $$('.wordmark').forEach(w=>w.style.setProperty('--fs',t.fs));
  $('meta[name=theme-color]').content=t.bg;$('#deck-name').textContent=t[lang];Riff.tint(t.accent);
- const clip=t.video && `video/${t.video}.mp4?v=4`;
+ const clip=t.video && `video/${t.video}.mp4?v=5`;
  if(selectCapture) playCapture(t.video ? CAPTURES.indexOf(t.video) : captureIndex + 1);
  const has=PLAY[lang].includes(t.id);$('[data-view=play]').hidden=!has;const v=has?view:'menu';
  $$('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view==v));
- put($('#screen'),`img/${v}-${t.id}-${lang}.webp?v=4`,v=='play'&&clip,now);
+ put($('#screen'),`img/${v}-${t.id}-${lang}.webp?v=5`,v=='play'&&clip,now);
  $$('#names button').forEach((b,j)=>{b.setAttribute('aria-checked',j==cur);b.tabIndex=j==cur?0:-1});
 }
 function names(){$('#names').replaceChildren(...T.map((t,i)=>{const b=document.createElement('button');b.type='button';b.role='radio';b.setAttribute('role','radio');b.textContent=t[lang];if(t.soon)b.dataset.soon=lang=='he'?'בקרוב':'Soon';b.style.fontFamily=`"t-${t.id}",ui`;b.style.setProperty('--s',t.fs);for(const[k,v]of[['tb',t.bg],['ti',t.ink],['ta',t.accent],['tr',Math.min(18,t.r)+'px']])b.style.setProperty('--'+k,v);b.onclick=()=>{hold();apply(i)};return b}))}

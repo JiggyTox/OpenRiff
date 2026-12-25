@@ -27,7 +27,10 @@ A practice song is built in, so you can play before you add anything.
 - **Guitar, bass, drums, keys or vocals**, with a keyboard, pads, a MIDI instrument or a microphone. Map every button of your guitar controller.
 - **Many themes** for the menus and the stage, each with its own lettering, note highway and score display.
 - **Your layout.** Pick the neck, frets and background, and move or resize what's on screen.
-- **3D stages** with moving lights and a live crowd.
+- **3D stages** with moving lights and a live crowd, and a YouTube song’s video behind the notes.
+- **A story career** with a band called TBA, six venues and three endings. Use the set songs or choose your own.
+- **Playlists**, a **coach** that drills your weakest part, a **picture of your score** to share, and a live **leaderboard**.
+- **Menus you can play from a guitar:** strum to move, green to pick, red to go back.
 - **Synced lyrics**, when the game can find or hear them.
 - **Practice mode** for slowing a song down and repeating the hard part.
 - **Five graphics presets**, from Low-end PC to Ultra.
@@ -43,7 +46,24 @@ A practice song is built in, so you can play before you add anything.
 </tr>
 <tr>
 <td><img src="media/play-punk.jpg" alt="In a song, Punk theme"></td>
-<td><img src="media/play-headliner.jpg" alt="In a song, Headliner theme"></td>
+<td><img src="media/play-headliner.jpg" alt="In a song, Band theme"></td>
+</tr>
+</table>
+
+## New in 0.8
+
+<table>
+<tr>
+<td><img src="media/story.jpg" alt="A cutscene from the story career"><br>Story career</td>
+<td><img src="media/career.jpg" alt="The career's set list"><br>Six venues</td>
+</tr>
+<tr>
+<td><img src="media/playlist.jpg" alt="A playlist"><br>Playlists</td>
+<td><img src="media/coach.jpg" alt="The coach's list of weak parts"><br>Coach</td>
+</tr>
+<tr>
+<td><img src="media/share.jpg" alt="The picture of a score"><br>Score picture</td>
+<td><img src="media/star.jpg" alt="Star power in the Metal theme"><br>Star power</td>
 </tr>
 </table>
 

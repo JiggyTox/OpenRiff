@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="fonts.css?v=17">
     <link rel="stylesheet" href="style.css?v=7">
 <link rel="stylesheet" href="layout.css?v=8">
-<link rel="stylesheet" href="polish.css?v=16">
+<link rel="stylesheet" href="polish.css?v=17">
 <link rel="stylesheet" href="board.css?v=1">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -36,6 +36,7 @@
     <span class="face">OpenRiff</span>
   </a>
   <nav aria-label="Page" data-t-label="nav">
+    <a href="#new" data-t="navNew">What’s new</a>
     <a href="#themes" data-t="navThemes">Themes</a>
     <a href="#play" data-t="navPlay">Play a riff</a>
     <a href="#songs" data-t="navSongs">Songs</a>
@@ -54,8 +55,8 @@
 <section class="hero" id="hero">
   <canvas id="stage-light" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1"></canvas>
   <div class="scene">
-    <video class="hero-trailer" id="hero-trailer" autoplay muted playsinline preload="auto" poster="img/play-metal-en.webp?v=4" aria-label="OpenRiff gameplay capture">
-      <source id="hero-source" src="video/play-metal.mp4?v=4" type="video/mp4">
+    <video class="hero-trailer" id="hero-trailer" autoplay muted playsinline preload="auto" poster="img/play-metal-en.webp?v=5" aria-label="OpenRiff gameplay capture">
+      <source id="hero-source" src="video/play-metal.mp4?v=5" type="video/mp4">
     </video>
   </div>
   <div class="pitch">
@@ -83,7 +84,7 @@
     </div>
     <div class="picker">
       <div class="viewer">
-        <div class="screen" id="screen"><img class="layer" src="img/menu-metal-en.webp?v=4" width="1600" height="900" alt="" loading="lazy"></div>
+        <div class="screen" id="screen"><img class="layer" src="img/menu-metal-en.webp?v=5" width="1600" height="900" alt="" loading="lazy"></div>
         <div class="seg" id="seg" role="group" aria-label="View" data-t-label="view">
           <button type="button" data-view="menu" aria-pressed="true" data-t="viewMenu">Home screen</button>
           <button type="button" data-view="play" aria-pressed="false" data-t="viewPlay">In a song</button>
@@ -118,19 +119,19 @@
     </div>
     <div class="ways">
       <article>
-        <div class="shot"><img data-shot="lib" src="img/lib-en.webp" width="1400" height="788" alt="" loading="lazy"></div>
+        <div class="shot"><img data-shot="lib" src="img/lib-en.webp?v=5" width="1400" height="788" alt="" loading="lazy"></div>
         <h3 data-t="libH">Your Clone Hero folder</h3>
         <p data-t="libP">Point OpenRiff at it and your charts show up with every difficulty they have.</p>
       </article>
       <article>
-        <div class="shot at-end"><img data-shot="song" src="img/song-en.webp" width="1400" height="788" alt="" loading="lazy"></div>
+        <div class="shot at-end"><img data-shot="song" src="img/song-en.webp?v=5" width="1400" height="788" alt="" loading="lazy"></div>
         <h3 data-t="bridgeH">Community charts from Bridge</h3>
         <p data-t="bridgeP">Search by artist or song inside the game, choose a difficulty, download and play.</p>
       </article>
       <article>
-        <div class="shot"><img data-shot="ytrows" src="img/ytrows-en.webp" width="1400" height="788" alt="" loading="lazy"></div>
+        <div class="shot"><img data-shot="ytrows" src="img/ytrows-en.webp?v=5" width="1400" height="788" alt="" loading="lazy"></div>
         <h3 data-t="ytH">A chart made from YouTube</h3>
-        <p data-t="ytP">OpenRiff listens for the guitar and writes the notes. Everything it needs comes with the installer.</p>
+        <p data-t="ytP">OpenRiff listens to the song and writes the notes, and its video plays behind them. The first chart downloads the charting tools, about 340 MB.</p>
       </article>
     </div>
   </div>
@@ -176,7 +177,7 @@
       <article>
         <span class="feature-number">02</span>
         <h3 data-t="featureChartH">A smarter guitar chart</h3>
-        <p data-t="featureChartP">YouTube songs are analyzed for guitar parts, timing, chords, HOPOs and sustains, with a progress bar while it works. The full mix keeps playing under your notes. It can chart bass, drums, keys and vocals too, after a one-time download.</p>
+        <p data-t="featureChartP">YouTube songs of any length are charted for guitar, with chords, HOPOs and sustains, built with Autochart. A loading screen shows the time left and lets you cancel. Bass and drums are a further one-time download, and it charts keys and vocals too.</p>
       </article>
       <article>
         <span class="feature-number">03</span>
@@ -192,6 +193,47 @@
   </div>
 </section>
 
+<section class="features news" id="new">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="face" data-t="newH">New in version 0.8</h2>
+      <p data-t="newP">Also new: the Band theme (it was called Headliner), overlapping long notes, song speed outside practice, a YouTube song’s video behind the notes, more accurate charts, better timed lyrics, a loading screen with the time left and a Cancel button, library sorting, new sounds, and a live leaderboard.</p>
+    </div>
+    <div class="news-grid">
+      <article>
+        <div class="shot"><img data-shot="story" src="img/story-en.webp?v=5" width="1200" height="675" alt="" loading="lazy"></div>
+        <h3 data-t="storyH">A story career</h3>
+        <p data-t="storyP">Lead a band called TBA through six venues, with funny cutscenes and three endings. Play the set songs or choose your own.</p>
+      </article>
+      <article>
+        <div class="shot"><img data-shot="playlist" src="img/playlist-en.webp?v=5" width="1200" height="675" alt="" loading="lazy"></div>
+        <h3 data-t="listH">Playlists</h3>
+        <p data-t="listP">Make your own lists, shuffle or reorder them, and go straight to the next song.</p>
+      </article>
+      <article>
+        <div class="shot"><img data-shot="coach" src="img/coach-en.webp?v=5" width="1200" height="675" alt="" loading="lazy"></div>
+        <h3 data-t="coachH">A coach after the song</h3>
+        <p data-t="coachP">It finds your weakest part and repeats it until you hit 90% at full speed.</p>
+      </article>
+      <article>
+        <div class="shot"><img data-shot="share" src="img/share-en.webp?v=5" width="1200" height="675" alt="" loading="lazy"></div>
+        <h3 data-t="shareH">A picture of your score</h3>
+        <p data-t="shareP">Save it, or copy it straight into a chat.</p>
+      </article>
+      <article>
+        <div class="shot"><img data-shot="home" src="img/home-en.webp?v=5" width="1200" height="675" alt="" loading="lazy"></div>
+        <h3 data-t="menuH">Menus you can play</h3>
+        <p data-t="menuP">Every menu is one list: strum to move, green to pick, red to go back.</p>
+      </article>
+      <article>
+        <div class="shot"><img data-shot="star" src="img/star-en.webp?v=5" width="1200" height="675" alt="" loading="lazy"></div>
+        <h3 data-t="starH">Star power in every theme</h3>
+        <p data-t="starP">New 3D frets and notes, phrase notes that glow blue, and a neck effect of its own in each theme.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="stage" id="stage">
   <div class="wrap">
     <div class="head">
@@ -200,18 +242,18 @@
     </div>
   </div>
   <div class="reel" id="reel" aria-hidden="true">
-    <img src="img/neck-0.webp" width="720" height="450" alt="" loading="lazy"><img src="img/neck-5.webp" width="720" height="450" alt="" loading="lazy"><img src="img/neck-4.webp" width="720" height="450" alt="" loading="lazy"><img src="img/neck-3.webp" width="720" height="450" alt="" loading="lazy"><img src="img/neck-2.webp" width="720" height="450" alt="" loading="lazy"><img src="img/neck-1.webp" width="720" height="450" alt="" loading="lazy">
+    <img src="img/neck-0.webp?v=5" width="720" height="450" alt="" loading="lazy"><img src="img/neck-5.webp?v=5" width="720" height="450" alt="" loading="lazy"><img src="img/neck-4.webp?v=5" width="720" height="450" alt="" loading="lazy"><img src="img/neck-3.webp?v=5" width="720" height="450" alt="" loading="lazy"><img src="img/neck-2.webp?v=5" width="720" height="450" alt="" loading="lazy"><img src="img/neck-1.webp?v=5" width="720" height="450" alt="" loading="lazy">
   </div>
   <div class="wrap">
     <div class="gallery">
-    <a href="img/mix-1.webp?v=4" target="_blank" rel="noopener" data-t-label="shot" aria-label="Open the screenshot full size"><img src="img/mix-1-s.webp?v=4" width="800" height="450" alt="" loading="lazy"></a>
-    <a href="img/mix-2.webp?v=4" target="_blank" rel="noopener" data-t-label="shot" aria-label="Open the screenshot full size"><img src="img/mix-2-s.webp?v=4" width="800" height="450" alt="" loading="lazy"></a>
-    <a href="img/mix-3.webp?v=4" target="_blank" rel="noopener" data-t-label="shot" aria-label="Open the screenshot full size"><img src="img/mix-3-s.webp?v=4" width="800" height="450" alt="" loading="lazy"></a>
-    <a href="img/mix-4.webp?v=4" target="_blank" rel="noopener" data-t-label="shot" aria-label="Open the screenshot full size"><img src="img/mix-4-s.webp?v=4" width="800" height="450" alt="" loading="lazy"></a>
-    <a href="img/mix-5.webp?v=4" target="_blank" rel="noopener" data-t-label="shot" aria-label="Open the screenshot full size"><img src="img/mix-5-s.webp?v=4" width="800" height="450" alt="" loading="lazy"></a>
-    <a href="img/mix-6.webp?v=4" target="_blank" rel="noopener" data-t-label="shot" aria-label="Open the screenshot full size"><img src="img/mix-6-s.webp?v=4" width="800" height="450" alt="" loading="lazy"></a>
-    <a href="img/mix-7.webp?v=4" target="_blank" rel="noopener" data-t-label="shot" aria-label="Open the screenshot full size"><img src="img/mix-7-s.webp?v=4" width="800" height="450" alt="" loading="lazy"></a>
-    <a href="img/mix-8.webp?v=4" target="_blank" rel="noopener" data-t-label="shot" aria-label="Open the screenshot full size"><img src="img/mix-8-s.webp?v=4" width="800" height="450" alt="" loading="lazy"></a>
+    <a href="img/mix-1.webp?v=5" target="_blank" rel="noopener" data-t-label="shot" aria-label="Open the screenshot full size"><img src="img/mix-1-s.webp?v=5" width="800" height="450" alt="" loading="lazy"></a>
+    <a href="img/mix-2.webp?v=5" target="_blank" rel="noopener" data-t-label="shot" aria-label="Open the screenshot full size"><img src="img/mix-2-s.webp?v=5" width="800" height="450" alt="" loading="lazy"></a>
+    <a href="img/mix-3.webp?v=5" target="_blank" rel="noopener" data-t-label="shot" aria-label="Open the screenshot full size"><img src="img/mix-3-s.webp?v=5" width="800" height="450" alt="" loading="lazy"></a>
+    <a href="img/mix-4.webp?v=5" target="_blank" rel="noopener" data-t-label="shot" aria-label="Open the screenshot full size"><img src="img/mix-4-s.webp?v=5" width="800" height="450" alt="" loading="lazy"></a>
+    <a href="img/mix-5.webp?v=5" target="_blank" rel="noopener" data-t-label="shot" aria-label="Open the screenshot full size"><img src="img/mix-5-s.webp?v=5" width="800" height="450" alt="" loading="lazy"></a>
+    <a href="img/mix-6.webp?v=5" target="_blank" rel="noopener" data-t-label="shot" aria-label="Open the screenshot full size"><img src="img/mix-6-s.webp?v=5" width="800" height="450" alt="" loading="lazy"></a>
+    <a href="img/mix-7.webp?v=5" target="_blank" rel="noopener" data-t-label="shot" aria-label="Open the screenshot full size"><img src="img/mix-7-s.webp?v=5" width="800" height="450" alt="" loading="lazy"></a>
+    <a href="img/mix-8.webp?v=5" target="_blank" rel="noopener" data-t-label="shot" aria-label="Open the screenshot full size"><img src="img/mix-8-s.webp?v=5" width="800" height="450" alt="" loading="lazy"></a>
     </div>
   </div>
 </section>
@@ -270,9 +312,9 @@
     <p class="made"><span data-t="madeA">Made with</span> <svg class="heart" viewBox="0 0 24 24" role="img" aria-label="love" data-t-label="love"><path d="M12 21S3 15.6 3 9.2C3 6.3 5.2 4 8 4c1.7 0 3.2.9 4 2.3C12.8 4.900 14.300 4 16 4c2.800 0 5 2.300 5 5.200C21 15.600 12 21 12 21z"/></svg> <span data-t="madeB">by Jiggy</span></p>
   </div>
 </footer>
-<script src="text.js?v=21"></script>
+<script src="text.js?v=22"></script>
 <script src="play.js?v=9"></script>
-    <script src="site.js?v=18"></script>
+    <script src="site.js?v=19"></script>
 <script src="stage-light.js" defer></script>
 <script src="stats.js" defer></script>
 <script src="board.js?v=1" defer></script>
