@@ -3,6 +3,6 @@
 const send=t=>navigator.sendBeacon?.(API,JSON.stringify({t,p:location.pathname,l:document.documentElement.lang}));
 if(location.hostname==='jiggytox.github.io'){
  addEventListener('load',()=>send('view'));
- addEventListener('click',e=>{if(e.target.closest?.('a[href$="OpenRiff-Setup.exe"]'))send('download')});
+ addEventListener('click',e=>{if(e.target.closest?.('a[href$="OpenRiff-Setup.exe"]'))send('download');if(e.target.closest?.('a.coffee'))send('coffee')});
  setInterval(()=>{if(!document.hidden)send('alive')},60000);
 }}
