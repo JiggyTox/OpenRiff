@@ -143,3 +143,9 @@
 @media (max-width:640px){.coffee{inset-inline-end:8px;width:48px;height:48px;min-height:0;margin:0;padding:0}.coffee img{inset-inline-start:-7px;width:58px;height:58px}.coffee > [data-t=coffee]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 /* Room under the last lines, so the button never sits on them. */
 .foot{padding-bottom:96px}
+
+/* Sections that slide up over one another (stack.js). Each needs a solid ground of its own, rounded at the top. */
+.stacked main>section{position:sticky}
+.stacked main>section:not(.hero){border-radius:clamp(20px,2.6vw,38px) clamp(20px,2.6vw,38px) 0 0;box-shadow:0 -1px 0 color-mix(in srgb,var(--ink) 14%,transparent),0 -26px 60px -14px rgb(0 0 0/.55)}
+.stacked main>section:not(.play,.stage,.get){background-color:var(--bg)}
+.stacked .foot{position:relative;z-index:15;background-color:var(--bg)}

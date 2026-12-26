@@ -97,7 +97,8 @@ $$('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;hold();apply(cur
 function hold(v=false){auto=v;$('#pause').classList.toggle('off',!v)}
 const step=d=>{let i=cur;do i=(i+d+T.length)%T.length;while(!PLAY[lang].includes(T[i].id));apply(i)};
 $('#prev').onclick=()=>{hold();step(-1)};$('#next').onclick=()=>{hold();step(1)};$('#pause').onclick=()=>{hold(!auto);if(auto)step(1)};
-let hero=true;new IntersectionObserver(([e])=>hero=e.intersectionRatio>.55,{threshold:[0,.55,1]}).observe($('#hero'));
+// The hero counts as in view until the next section is well up: it holds still underneath, so watching it would not do.
+let hero=true;const atTop=()=>hero=scrollY<$('#hero').offsetHeight*.45;addEventListener('scroll',atTop,{passive:true});atTop();
 
 // ---- playable riff ----
 const say=(id,v)=>{const e=$(id);if(e.textContent!=v){e.textContent=v;if(id!='#s-score'&&!calm){e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}}};
@@ -123,6 +124,4 @@ const asked=new URLSearchParams(location.search).get('lang'),saved=store.get('la
 setLang(asked=='he'||(!asked&&saved=='he')?'he':'en');hold(auto);
 if(israel&&!saved&&lang=='en')$('#suggest').hidden=false;
 
-// Mark the header link of the section being read.
-{const links=$$('.top nav a'),seen=new IntersectionObserver(es=>es.forEach(e=>{const a=links.find(a=>a.hash=='#'+e.target.id);if(a)a.setAttribute('aria-current',e.isIntersecting)}),{rootMargin:'-45% 0px -54% 0px'});links.forEach(a=>{const s=$(a.hash);if(s)seen.observe(s)})}
 }

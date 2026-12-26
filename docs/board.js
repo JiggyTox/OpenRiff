@@ -16,7 +16,7 @@ async function read(){
   const first=get('leaderboard').hidden;
   get('leaderboard').hidden=false;get('board-link').hidden=false;
   // someone who followed a link straight here: the part was not on the page yet
-  if(first&&location.hash==='#leaderboard')get('leaderboard').scrollIntoView();
+  if(first&&location.hash==='#leaderboard')dispatchEvent(new PopStateEvent('popstate'));
   if(text===shown)return;
   shown=text;
   const [leader]=data.top;

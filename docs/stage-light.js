@@ -48,6 +48,7 @@
   function draw() {
     clearTimeout(timer);
     if (!visible || document.hidden || gl.isContextLost()) return;
+    if (canvas.closest('.covered')) { timer = setTimeout(draw, 300); return; }
     gl.uniform1f(time, motion.matches ? 0 : performance.now() * .00016);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     if (!motion.matches) timer = setTimeout(draw, 50);
