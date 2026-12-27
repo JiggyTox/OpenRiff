@@ -86,7 +86,7 @@ A practice song is built in, so you can play before you add anything.
 
 1. [Download the installer](https://github.com/JiggyTox/OpenRiff/releases/latest/download/OpenRiff-Setup.exe) and run it. It installs for your own Windows user, so no administrator is needed.
 2. The installer isn't code signed yet, so Windows may show an "unknown publisher" warning. Choose **More info**, then **Run anyway**.
-3. Take the update the game offers on its home screen. The installer holds an older version, and your songs and settings stay.
+3. When the game offers an update on its home screen, take it. Your songs and settings stay.
 4. On a keyboard, the frets are **A S D F G** and you strum with the **up and down arrows**. You can turn strumming off in Settings > Gameplay.
 
 The first chart made from a YouTube song downloads the charting tools (about 340 MB, plus 130 MB for bass and 170 MB for drums).
