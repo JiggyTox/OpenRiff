@@ -1,5 +1,5 @@
 <div align="center">
-
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/F4Z5219S1S)
 # OpenRiff
 
 **A free guitar rhythm game for Windows, played with your own songs.**
