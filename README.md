@@ -1,8 +1,10 @@
 <div align="center">
-[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/F4Z5219S1S)
 # OpenRiff
 
 **A free guitar rhythm game for Windows, played with your own songs.**
+
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/F4Z5219S1S)
+
 
 [![Download for Windows](https://img.shields.io/badge/Download%20for%20Windows-Free-e8590c?style=for-the-badge)](https://github.com/JiggyTox/OpenRiff/releases/latest/download/OpenRiff-Setup.exe)
 
